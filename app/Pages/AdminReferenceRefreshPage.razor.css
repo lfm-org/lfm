@@ -15,12 +15,12 @@
     padding-block: 6px;
     padding-inline: 12px;
     text-align: start;
-    border-block-end: 1px solid var(--neutral-stroke-rest);
+    border-block-end: 1px solid var(--colorNeutralStroke1);
 }
 
 .admin-reference-results th {
     font-weight: 600;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
 }
 
 /*

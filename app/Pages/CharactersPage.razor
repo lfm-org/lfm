@@ -76,7 +76,7 @@
                     var portraitSrc = CachedMediaUrl(c.PortraitUrl ?? (portraits.TryGetValue(CharKey(c), out var p) ? p : null));
                     var isSelected = CharKey(c) == selectedCharacterId;
                     var wrapperStyle = isSelected
-                        ? "position:relative;cursor:default;outline:2px solid var(--accent-fill-rest);outline-offset:-1px;border-radius:4px"
+                        ? "position:relative;cursor:default;outline:2px solid var(--colorCompoundBrandStroke);outline-offset:-1px;border-radius:4px"
                         : "position:relative;cursor:pointer";
                     <button type="button"
                             class="character-card"
@@ -87,7 +87,7 @@
                             @onclick="@(() => HandleSelectCharacter(c))">
                         @if (isSelected)
                         {
-                            <span style="display:inline-block;position:absolute;top:8px;right:8px;background:var(--accent-fill-rest);color:var(--foreground-on-accent-rest);font-size:0.7em;padding:2px 8px;border-radius:10px;z-index:1;pointer-events:none">@Loc["characters.active"]</span>
+                            <span style="display:inline-block;position:absolute;top:8px;right:8px;background:var(--colorBrandBackground);color:var(--colorNeutralForegroundOnBrand);font-size:0.7em;padding:2px 8px;border-radius:10px;z-index:1;pointer-events:none">@Loc["characters.active"]</span>
                         }
                         <FluentCard Style="padding:12px">
                             <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="12" Style="align-items:center">
@@ -109,7 +109,7 @@
                                 }
                                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="2" Style="min-width:0;flex:1">
                                     <FluentLabel Style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@c.Name</FluentLabel>
-                                    <FluentLabel Style="font-size:0.85em;color:var(--neutral-foreground-hint-rest)">@c.RealmName</FluentLabel>
+                                    <FluentLabel Style="font-size:0.85em;color:var(--colorNeutralForeground3)">@c.RealmName</FluentLabel>
                                     <FluentLabel Style="font-size:0.8em">
                                         @(c.ClassName ?? Loc["characters.unknown"]) · @Loc["characters.level"] @c.Level
                                         @if (!string.IsNullOrEmpty(c.SpecName))
