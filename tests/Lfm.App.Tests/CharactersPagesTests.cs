@@ -115,7 +115,7 @@ public class CharactersPagesTests : ComponentTestBase
 
         var cut = Render<CharactersPage>();
 
-        Assert.NotEmpty(cut.FindAll("fluent-progress-ring"));
+        Assert.NotEmpty(cut.FindAll(FluentLoadingSelector));
     }
 
     [Fact]
@@ -326,7 +326,7 @@ public class CharactersPagesTests : ComponentTestBase
             Assert.DoesNotContain("Char1", cut.Markup);
         });
 
-        cut.Find("#characters-sort").Change("name");
+        SelectFluentOption(cut.Find("#characters-sort"), "name");
 
         cut.WaitForAssertion(() =>
         {
