@@ -62,6 +62,8 @@ fluent-message-bar {
 }
 
 #blazor-error-ui {
+    /* Background3, not the raised-surface token: the Reload link needs the
+       darker dark-theme fill to clear 4.5:1. */
     background: var(--colorNeutralBackground3);
     color: var(--colorNeutralForeground1);
     bottom: 0;
@@ -294,7 +296,7 @@ fluent-button.footer-language--active {
     border: 1px solid var(--colorNeutralStroke1);
     border-radius: 999px;
     color: var(--colorNeutralForeground3);
-    background: var(--colorNeutralBackground3);
+    background: var(--colorNeutralBackground1Hover);
     font-size: 0.92em;
     line-height: 1.2;
     white-space: nowrap;
@@ -381,7 +383,7 @@ fluent-button.footer-language--active {
     column-gap: 12px;
     row-gap: 4px;
     padding: 10px 12px 10px 9px;
-    background: var(--colorNeutralBackground3);
+    background: var(--colorNeutralBackground1Hover);
     border-radius: var(--borderRadiusMedium);
     border-inline-start: 3px solid var(--class-color, var(--colorNeutralStroke1));
     min-height: 44px;
@@ -520,7 +522,7 @@ fluent-button.footer-language--active {
     align-items: center;
     justify-content: center;
     font-weight: 600;
-    background: var(--colorNeutralBackground3);
+    background: var(--colorNeutralBackground1Hover);
 }
 
 /* Guild crest — fixed dimensions for cached Blizzard media. */
