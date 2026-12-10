@@ -8,7 +8,7 @@
 
     @if (!string.IsNullOrEmpty(SignupError))
     {
-        <FluentMessageBar Intent="MessageIntent.Error">@SignupError</FluentMessageBar>
+        <FluentMessageBar Intent="MessageBarIntent.Error">@SignupError</FluentMessageBar>
     }
 
     @if (CurrentSignup is { } currentSignup && !_editorOpen)
@@ -26,12 +26,12 @@
                 </span>
             </div>
             <div class="run-signup-current__actions">
-                <FluentButton Appearance="Appearance.Outline"
+                <FluentButton Appearance="ButtonAppearance.Outline"
                               OnClick="@OpenEditorAsync"
                               Disabled="@(_signupControlsDisabled || SignupClosed)">
                     @Loc["runs.signup.changeCharacter"]
                 </FluentButton>
-                <FluentButton Appearance="Appearance.Outline"
+                <FluentButton Appearance="ButtonAppearance.Outline"
                               OnClick="@ShowCancelConfirm"
                               Disabled="@CancelSubmitting">
                     @Loc["runs.signup.cancel"]
@@ -54,22 +54,22 @@
     }
     else if (SignupClosed)
     {
-        <FluentMessageBar Intent="MessageIntent.Warning">@Loc["runs.signup.closed"]</FluentMessageBar>
+        <FluentMessageBar Intent="MessageBarIntent.Warning">@Loc["runs.signup.closed"]</FluentMessageBar>
     }
     else if (OptionsLoading)
     {
         <div class="run-signup-status" role="status" aria-live="polite">
-            <FluentProgressRing Style="width:20px;height:20px" />
+            <FluentSpinner Size="SpinnerSize.Tiny" />
             <span>@Loc["common.loading"]</span>
         </div>
     }
     else if (OptionsForbidden)
     {
-        <FluentMessageBar Intent="MessageIntent.Warning">@Loc["runs.signup.guildRankBlocked"]</FluentMessageBar>
+        <FluentMessageBar Intent="MessageBarIntent.Warning">@Loc["runs.signup.guildRankBlocked"]</FluentMessageBar>
     }
     else if (Characters.Count == 0)
     {
-        <FluentMessageBar Intent="MessageIntent.Info">@Loc["runs.signup.noCharacters"]</FluentMessageBar>
+        <FluentMessageBar Intent="MessageBarIntent.Info">@Loc["runs.signup.noCharacters"]</FluentMessageBar>
     }
     else
     {
@@ -78,13 +78,14 @@
                 <FluentSelect Id="@CharacterSelectId"
                               Label="@Loc["runs.signup.character"]"
                               TOption="string"
+                              TValue="string"
                               Value="@SelectedCharacterValue"
                               ValueChanged="@OnCharacterChangedAsync"
                               Disabled="@_signupControlsDisabled">
                     @foreach (var character in Characters)
                     {
                         var characterId = CharacterId(character);
-                        <FluentOption TOption="string" Value="@characterId">@CharacterLabel(character)</FluentOption>
+                        <FluentOption TValue="string" Value="@characterId">@CharacterLabel(character)</FluentOption>
                     }
                 </FluentSelect>
             </div>
@@ -93,18 +94,19 @@
                 <FluentSelect Id="@SpecSelectId"
                               Label="@Loc["runs.signup.spec"]"
                               TOption="string"
+                              TValue="string"
                               Value="@SelectedSpecValue"
                               ValueChanged="@OnSpecChangedAsync"
                               Disabled="@_signupControlsDisabled">
                     @if (SelectedSpecOptions.Count == 0)
                     {
-                        <FluentOption TOption="string" Value="">@Loc["runs.signup.unknownSpec"]</FluentOption>
+                        <FluentOption TValue="string" Value="@string.Empty">@Loc["runs.signup.unknownSpec"]</FluentOption>
                     }
                     else
                     {
                         @foreach (var spec in SelectedSpecOptions)
                         {
-                            <FluentOption TOption="string" Value="@spec.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                            <FluentOption TValue="string" Value="@spec.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)">
                                 @spec.Name
                             </FluentOption>
                         }
@@ -128,13 +130,13 @@
             <div class="run-signup-field run-signup-field--actions run-signup-form__actions">
                 @if (CurrentSignup is not null)
                 {
-                    <FluentButton Appearance="Appearance.Outline"
+                    <FluentButton Appearance="ButtonAppearance.Outline"
                                   OnClick="@CloseEditor"
                                   Disabled="@_signupControlsDisabled">
                         @Loc["runs.signup.back"]
                     </FluentButton>
                 }
-                <FluentButton Appearance="Appearance.Accent"
+                <FluentButton Appearance="ButtonAppearance.Primary"
                               OnClick="@SubmitAsync"
                               Disabled="@(_signupControlsDisabled || string.IsNullOrEmpty(_selectedCharacterId))">
                     @Loc["runs.signup.action"]
