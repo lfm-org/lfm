@@ -22,7 +22,7 @@ public class GoodbyePage(IPage page)
 
     /// <summary>The "Sign In Again" button linking back to /login.</summary>
     public ILocator SignInAgainButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Sign In Again" });
+        _page.FluentButton("Sign In Again");
 
     public async Task GotoAsync(string appBaseUrl)
     {
