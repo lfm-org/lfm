@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 LFM contributors
 
+using Microsoft.Extensions.Logging;
 using Microsoft.FluentUI.AspNetCore.Components;
 
 namespace Lfm.App.Services;
@@ -12,17 +13,30 @@ namespace Lfm.App.Services;
 /// <remarks>
 /// Fluent UI v5's <c>Show*ToastAsync</c> tasks complete only when the toast
 /// closes, so they are deliberately not awaited: callers keep the
-/// fire-and-forget behaviour of the v4 <c>IToastService</c>.
+/// fire-and-forget behaviour of the v4 <c>IToastService</c>. A faulted task is
+/// still observed and logged so toast failures do not disappear silently.
 /// </remarks>
-public sealed class ToastHelper(INotificationService notificationService)
+public sealed class ToastHelper(INotificationService notificationService, ILogger<ToastHelper> logger)
 {
     public void ShowSuccess(string message)
     {
-        _ = notificationService.ShowSuccessToastAsync(message);
+        ObserveFault(notificationService.ShowSuccessToastAsync(message));
     }
 
     public void ShowError(string message)
     {
-        _ = notificationService.ShowErrorToastAsync(message);
+        ObserveFault(notificationService.ShowErrorToastAsync(message));
+    }
+
+    private void ObserveFault(Task toast)
+    {
+        _ = toast.ContinueWith(
+            static (faulted, state) => ((ILogger)state!).LogError(
+                faulted.Exception!.GetBaseException(),
+                "Toast notification failed"),
+            logger,
+            CancellationToken.None,
+            TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
+            TaskScheduler.Default);
     }
 }
