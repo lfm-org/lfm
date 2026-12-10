@@ -9,9 +9,9 @@ public class GuildPage(IPage page)
 {
     private readonly IPage _page = page;
 
-    // Page heading rendered by FluentLabel Typo=H1. Use typo attribute to disambiguate from nav links.
+    // Page heading rendered by FluentText As=H1. Level 1 disambiguates it from nav links.
     public ILocator Heading =>
-        _page.Locator("[typo='h1']").Filter(new() { HasTextString = "Guild" });
+        _page.GetByRole(AriaRole.Heading, new() { Name = "Guild", Exact = true, Level = 1 });
 
     // The guild name heading rendered inside the card (H4)
     public ILocator GuildNameHeading =>
