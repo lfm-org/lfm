@@ -34,7 +34,7 @@ public class GuildAdminPage(IPage page)
         _page.Locator("#guild-admin-guild-id");
 
     public ILocator LoadButton =>
-        _page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex("Load guild|Lataa kilta") });
+        _page.FluentButton(new Regex("Load guild|Lataa kilta"));
 
     public ILocator GuildName(string name) =>
         _page.GetByText(name, new() { Exact = true });
@@ -48,7 +48,7 @@ public class GuildAdminPage(IPage page)
 
     // The "Save Settings" submit button
     public ILocator SaveButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Save Settings" });
+        _page.FluentButton("Save Settings");
 
     // Success message banner shown after a save
     public ILocator SuccessMessage =>
@@ -59,10 +59,10 @@ public class GuildAdminPage(IPage page)
             .Filter(new() { HasTextString = "Unsaved changes" });
 
     public ILocator StayButton =>
-        UnsavedDialog.GetByRole(AriaRole.Button, new() { Name = "Stay" });
+        UnsavedDialog.FluentButton("Stay");
 
     public ILocator LeaveButton =>
-        UnsavedDialog.GetByRole(AriaRole.Button, new() { Name = "Leave" });
+        UnsavedDialog.FluentButton("Leave");
 
     public async Task GotoAsync(string appBaseUrl)
     {
