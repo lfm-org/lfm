@@ -104,11 +104,17 @@ catch
 
 try
 {
+    // A saved choice wins; otherwise follow the browser's colour-scheme preference.
+    // ThemeSync (in App.razor) applies the resolved mode to Fluent UI after first render.
+    var themeService = host.Services.GetRequiredService<IThemeService>();
     var storedTheme = await js.InvokeAsync<string?>("lfmGetStoredTheme");
-    if (string.IsNullOrEmpty(storedTheme))
+    if (ThemeStorage.TryParse(storedTheme, out var storedMode))
+    {
+        themeService.SetMode(storedMode);
+    }
+    else
     {
         var preferred = await js.InvokeAsync<string>("lfmGetPrefersColorScheme");
-        var themeService = host.Services.GetRequiredService<IThemeService>();
         themeService.SetMode(preferred == "light"
             ? ThemeMode.Light
             : ThemeMode.Dark);
