@@ -152,7 +152,10 @@ public class RunsSpec(RunsFixture fixture, ITestOutputHelper output)
 
         // The seeded run has exactly 1 signup ("Aelrin") with reviewedAttendance = IN.
         await Assertions.Expect(runsPage.AttendingHeading).ToBeVisibleAsync(new() { Timeout = 15000 });
-        await Assertions.Expect(runsPage.OpenRoleSlots.First).ToBeVisibleAsync(new() { Timeout = 10000 });
+        // Open-slot placeholders were removed; the roster always renders the
+        // Tank / Healer / DPS columns with per-role counts instead.
+        await Assertions.Expect(runsPage.RosterRoleColumnTitles).ToHaveCountAsync(3, new() { Timeout = 10000 });
+        await Assertions.Expect(runsPage.RosterRoleColumnTitle("dps")).ToContainTextAsync("(1)");
         var attendingText = await runsPage.AttendingHeading.InnerTextAsync();
         Assert.Contains("(1)", attendingText);
 
