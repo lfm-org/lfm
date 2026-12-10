@@ -18,7 +18,7 @@ public class LandingPage(IPage page)
 
     /// <summary>Primary sign-in call-to-action button.</summary>
     public ILocator SignInButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Sign in with Battle.net" });
+        _page.FluentButton("Sign in with Battle.net");
 
     public async Task GotoAsync(string appBaseUrl)
     {
