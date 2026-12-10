@@ -13,6 +13,7 @@ on:
       - '.config/dotnet-tools.json'
       - '.github/license-allowlist.txt'
       - '.github/license-url-mappings.json'
+      - '.github/license-package-overrides.json'
       - '.github/workflows/dep-license-check.yml'
   push:
     branches: [main]
@@ -49,4 +50,5 @@ jobs:
             --input lfm.sln \
             --include-transitive \
             --allowed-license-types "$ALLOWED" \
-            --licenseurl-to-license-mappings .github/license-url-mappings.json
+            --licenseurl-to-license-mappings .github/license-url-mappings.json \
+            --override-package-information .github/license-package-overrides.json
