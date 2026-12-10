@@ -67,10 +67,10 @@ Use Fluent 2 token roles for application color:
 | --- | --- |
 | Page background | `--colorNeutralBackground2` |
 | Card, dialog, or input surface | `--colorNeutralBackground1` |
-| Raised surface | `--colorNeutralBackground3` |
+| Raised surface | `--colorNeutralBackground1Hover` |
 | Header/footer surface | `--colorNeutralBackground4` |
-| Row or chip fill | `--colorNeutralBackground3` |
-| Hover fill | `--colorNeutralBackground3Hover` |
+| Row or chip fill | `--colorNeutralBackground1Hover` |
+| Hover fill | `--colorNeutralBackground1Selected` |
 | Selected neutral fill | `--colorSubtleBackgroundSelected` |
 | Divider or border | `--colorNeutralStroke1` (`--colorNeutralStroke2` for card edges) |
 | Primary text | `--colorNeutralForeground1` |
@@ -83,6 +83,14 @@ Use Fluent 2 token roles for application color:
 | Corner radius (cards / controls) | `--borderRadiusLarge` / `--borderRadiusMedium` |
 | Card / dialog elevation | `--shadow4` / `--shadow64` |
 | Error emphasis | `--error` |
+
+Raised surfaces, rows, and chips use `--colorNeutralBackground1Hover`, with
+`--colorNeutralBackground1Selected` for hover. Do not use
+`--colorNeutralBackground3` for them: in the Fluent 2 dark theme it is darker
+than the page background, so the surface looks sunken. Badges that draw WoW
+class colours or icons on their own fill (`WowClassBadge`, `SpecIcon`) keep
+`--colorNeutralBackground3`, because the darker dark-theme fill keeps those
+brand colours readable.
 
 Use `--colorNeutralForegroundOnBrand` for text placed on `--colorBrandBackground`.
 Do not use `--colorBrandForeground1` or `--colorBrandForegroundLink` on a
@@ -116,7 +124,8 @@ Use the Fluent/system font stack. Do not add custom web fonts for product UI.
 - Page background: `--colorNeutralBackground2`; cards and dialogs:
   `--colorNeutralBackground1`.
 - App chrome: `--colorNeutralBackground4` with `--colorNeutralStroke1` separators.
-- Rows, role slots, and subtle chips: `--colorNeutralBackground3`.
+- Rows, role slots, and subtle chips: `--colorNeutralBackground1Hover`;
+  hover fill: `--colorNeutralBackground1Selected`.
 - Selected list rows: `--colorSubtleBackgroundSelected` plus a stronger
   structural marker, such as a side stripe.
 - Secondary text, timestamps, metadata, and helper copy:
