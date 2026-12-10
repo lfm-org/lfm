@@ -20,16 +20,16 @@ public class CharactersPage(IPage page)
     public ILocator CharacterCard(string characterName) =>
         CharacterList.Filter(new()
         {
-            Has = _page.GetByText(characterName, new() { Exact = true })
+            Has = _page.FluentLabel(characterName)
         });
 
-    // FluentTextField — target inner input for FillAsync to work.
+    // FluentTextInput — target the inner input for FillAsync to work.
     public ILocator DeleteConfirmationField =>
-        _page.Locator("fluent-text-field[placeholder='FORGET ME'] input");
+        _page.Locator("fluent-text-input[placeholder='FORGET ME'] input");
 
     // The delete account button
     public ILocator DeleteAccountButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Delete My Account" });
+        _page.FluentButton("Delete My Account");
 
     public ILocator AccountDefaultState =>
         _page.Locator(".character-account-state");
