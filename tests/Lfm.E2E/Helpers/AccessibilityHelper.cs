@@ -54,13 +54,23 @@ public static class AccessibilityHelper
     public static async Task ScanAndAssert(IPage page, ITestOutputHelper output, string? context = null)
     {
         var results = await page.RunAxe(WcagOptions);
+        var violationCount = 0;
 
         foreach (var v in results.Violations)
         {
+            var nodes = v.Id == "color-contrast"
+                ? await WithoutDisabledFluentControlsAsync(page, output, v.Nodes)
+                : v.Nodes.ToList();
+            if (nodes.Count == 0)
+            {
+                continue;
+            }
+
+            violationCount++;
             output.WriteLine($"[AXE VIOLATION] {v.Id} ({v.Impact})");
             output.WriteLine($"  Rule: {v.Description}");
             output.WriteLine($"  WCAG: {string.Join(", ", v.Tags)}");
-            foreach (var node in v.Nodes)
+            foreach (var node in nodes)
             {
                 output.WriteLine($"  Target: {string.Join(" > ", node.Target)}");
                 output.WriteLine($"  HTML: {node.Html}");
@@ -76,7 +86,47 @@ public static class AccessibilityHelper
         }
 
         Assert.True(
-            !results.Violations.Any(),
+            violationCount == 0,
             $"page {context ?? page.Url} has WCAG 2.2 AA violations");
     }
+
+    /// <summary>
+    /// WCAG 1.4.3 exempts text in inactive (disabled) UI components, and axe
+    /// already skips disabled native controls. Fluent UI v5 buttons have no
+    /// inner native control: the disabled state lives on the
+    /// <c>fluent-button</c> host while the text sits in its shadow DOM, so
+    /// axe reports it. Drop only those color-contrast nodes whose shadow host
+    /// is a disabled Fluent control.
+    /// </summary>
+    private static async Task<List<AxeResultNode>> WithoutDisabledFluentControlsAsync(
+        IPage page,
+        ITestOutputHelper output,
+        IEnumerable<AxeResultNode> nodes)
+    {
+        var kept = new List<AxeResultNode>();
+        foreach (var node in nodes)
+        {
+            var shadowPath = node.Target.FrameShadowSelectors?.FirstOrDefault();
+            if (shadowPath is { Count: > 1 } &&
+                await page.EvaluateAsync<bool>(DisabledFluentHostScript, shadowPath[0]))
+            {
+                output.WriteLine($"[AXE EXEMPT] color-contrast on disabled {shadowPath[0]}");
+                continue;
+            }
+
+            kept.Add(node);
+        }
+
+        return kept;
+    }
+
+    private const string DisabledFluentHostScript =
+        """
+        selector => {
+          const host = document.querySelector(selector);
+          return !!host &&
+            host.localName.startsWith('fluent-') &&
+            host.matches(':disabled, [disabled]');
+        }
+        """;
 }
