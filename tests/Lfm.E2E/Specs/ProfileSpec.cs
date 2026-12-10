@@ -85,6 +85,23 @@ public class ProfileSpec(ProfileFixture fixture, ITestOutputHelper output)
             .ToBeVisibleAsync(new() { Timeout = 10000 });
         await Assertions.Expect(charactersPage.CharacterCard("Aelrinalt"))
             .ToBeVisibleAsync(new() { Timeout = 10000 });
+
+        // The danger zone keeps its status-danger border over the Fluent card
+        // border; only the browser cascade can prove which rule wins.
+        await Assertions.Expect(charactersPage.DeleteAccountDangerZone).ToBeVisibleAsync();
+        var dangerBorderApplied = await charactersPage.DeleteAccountDangerZone.EvaluateAsync<bool>(
+            """
+            el => {
+              const probe = document.createElement('span');
+              probe.style.color = 'var(--colorStatusDangerBorder2)';
+              el.appendChild(probe);
+              const expected = getComputedStyle(probe).color;
+              probe.remove();
+              const style = getComputedStyle(el);
+              return expected !== style.color && style.borderTopColor === expected;
+            }
+            """);
+        Assert.True(dangerBorderApplied, "danger zone border does not use --colorStatusDangerBorder2");
     }
 
     // RefreshCharactersButton_DispatchesRefreshRequest was removed in favour of
@@ -358,8 +375,7 @@ public class ProfileSpec(ProfileFixture fixture, ITestOutputHelper output)
             // Tab out to trigger blur/change event for Blazor binding
             await deletePage.Keyboard.PressAsync("Tab");
 
-            await Assertions.Expect(charactersPage.DeleteAccountButton)
-                .ToBeEnabledAsync(new() { Timeout = 5000 });
+            await FluentLocators.ExpectEnabledAsync(charactersPage.DeleteAccountButton);
             await charactersPage.DeleteAccountButton.ClickAsync();
 
             // Should redirect to /goodbye after successful deletion.

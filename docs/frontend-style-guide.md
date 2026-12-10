@@ -82,7 +82,7 @@ Use Fluent 2 token roles for application color:
 | Keyboard focus outline | `--colorStrokeFocus2` |
 | Corner radius (cards / controls) | `--borderRadiusLarge` / `--borderRadiusMedium` |
 | Card / dialog elevation | `--shadow4` / `--shadow64` |
-| Error emphasis | `--error` |
+| Error text / border / destructive fill | `--colorStatusDangerForeground1` / `--colorStatusDangerBorder2` / `--colorStatusDangerBackground3` |
 
 Raised surfaces, rows, and chips use `--colorNeutralBackground1Hover`, with
 `--colorNeutralBackground1Selected` for hover. Do not use
@@ -225,7 +225,7 @@ Fluent token usage instead of repeating inline numbers across Razor markup.
 | Primary submit/create action | `FluentButton Appearance="ButtonAppearance.Primary"` |
 | Secondary action, refresh, cancel, back | `ButtonAppearance.Outline` |
 | Toolbar, theme, menu, language, icon-like action | `ButtonAppearance.Subtle` |
-| Destructive action | Existing button appearance plus `--error` emphasis |
+| Destructive action | Existing button appearance plus `--colorStatusDanger*` emphasis |
 
 Use one dominant accent action per local surface. Secondary actions should stay
 outline or stealth unless they are the next committed step in the workflow.
