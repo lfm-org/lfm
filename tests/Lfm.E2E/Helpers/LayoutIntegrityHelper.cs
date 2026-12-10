@@ -130,13 +130,14 @@ public static class LayoutIntegrityHelper
             'li',
             'th',
             'td',
-            'fluent-anchor',
+            'fluent-anchor-button',
             'fluent-button',
-            'fluent-card',
+            '.fluent-card',
+            'fluent-dropdown',
             'fluent-label',
-            'fluent-select',
-            'fluent-text-area',
-            'fluent-text-field'
+            'fluent-link',
+            'fluent-text-input',
+            'fluent-textarea'
           ].join(',');
 
           const ignoredSelector = [
@@ -386,6 +387,12 @@ public static class LayoutIntegrityHelper
 
           function isNativeTextControl(el) {
             const tag = el.tagName.toLowerCase();
+            // Fluent v5 hosts (e.g. fluent-dropdown) slot an unpadded native
+            // control into their light DOM; the host owns the padding and is
+            // still audited for overlap and collapsed content.
+            if (el.slot && el.parentElement && el.parentElement.localName.startsWith('fluent-')) {
+              return false;
+            }
             return tag === 'button' ||
               tag === 'select' ||
               tag === 'textarea' ||
