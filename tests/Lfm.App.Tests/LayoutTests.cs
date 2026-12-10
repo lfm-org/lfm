@@ -15,6 +15,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace Lfm.App.Tests;
@@ -23,6 +24,11 @@ public class LayoutTests : ComponentTestBase
 {
     private static string CachedMediaUrl(string sourceUrl) =>
         $"http://localhost:7071/api/v1/wow/media/cache?source={BlizzardMediaCache.EncodeSource(sourceUrl)}";
+
+    // Matches a whole declaration inside one rule block, so "inline-size" does
+    // not match "min-inline-size".
+    private static void AssertDeclaration(string rule, string declaration) =>
+        Assert.Matches($@"(?m)^\s*{Regex.Escape(declaration)}", rule);
 
     [Fact]
     public void MainLayout_Renders_App_Name()
@@ -351,11 +357,12 @@ public class LayoutTests : ComponentTestBase
         {
             Assert.NotNull(cut.Find("fluent-button.toolbar-icon-button[aria-label='Switch to light mode']"));
             Assert.NotNull(cut.Find("fluent-button.account-menu-trigger"));
-            Assert.Contains("fluent-button.toolbar-icon-button {", cut.Markup);
-            Assert.Contains("inline-size: 32px;", cut.Markup);
-            Assert.Contains("block-size: 32px;", cut.Markup);
-            Assert.Contains("padding-inline: 4px 8px;", cut.Markup);
-            Assert.Contains("padding-block: 2px;", cut.Markup);
+            var iconRule = MessageBarCssContractTests.ExtractRule(cut.Markup, "fluent-button.toolbar-icon-button {");
+            AssertDeclaration(iconRule, "inline-size: 32px;");
+            AssertDeclaration(iconRule, "block-size: 32px;");
+            var triggerRule = MessageBarCssContractTests.ExtractRule(cut.Markup, "fluent-button.account-menu-trigger {");
+            AssertDeclaration(triggerRule, "padding-inline: 4px 8px;");
+            AssertDeclaration(triggerRule, "padding-block: 2px;");
         });
     }
 
