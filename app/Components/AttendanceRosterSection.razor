@@ -1,9 +1,9 @@
 @using Lfm.Contracts.Runs
 @inject IStringLocalizer Loc
 
-<FluentLabel Typo="Typography.H5" Style="margin:12px 0 4px">
+<FluentText As="TextTag.H5" Size="TextSize.Size400" Weight="TextWeight.Semibold" Block="true" Style="margin:12px 0 4px">
     @GroupLabel (@Characters.Count)
-</FluentLabel>
+</FluentText>
 
 <div class="scroll-region" role="region" tabindex="0" aria-label="@Loc["roster.tableAriaLabel", GroupLabel]">
 <FluentDataGrid Items="@Characters.AsQueryable()" TGridItem="RunCharacterDto"
