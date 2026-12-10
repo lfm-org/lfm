@@ -50,30 +50,45 @@ outside the current `en`/`fi` LTR scope.
 
 ## Theme
 
-The app supports dark and light themes through Fluent UI Blazor. Dark is the
-default. `FluentDesignTheme` wraps the app in `App.razor` and persists the
-theme with the `lfm-theme` storage key.
+The app supports dark and light themes through Fluent UI Blazor v5. Dark is the
+default; on a first visit the browser's `prefers-color-scheme` decides.
+`Lfm.App.Services.ThemeService` owns the mode. `Program.cs` restores it from the
+`lfm-theme` storage key (`ThemeStorage`), and the `ThemeSync` component in
+`App.razor` applies it through Fluent's `IThemeService` and saves explicit
+toggles.
 
-Use Fluent token roles for application color:
+Fluent UI v5 also adopts its `default-fuib.css` reset after the app's styles.
+`app.css` overrides that reset's `body` height and overflow with `html > body`,
+so the document can scroll.
+
+Use Fluent 2 token roles for application color:
 
 | Role | Token |
 | --- | --- |
-| Page background | `--neutral-layer-1` |
-| Raised surface | `--neutral-layer-3` |
-| Header/footer surface | `--neutral-layer-4` |
-| Card or row fill | `--neutral-fill-rest` |
-| Hover fill | `--neutral-fill-hover` |
-| Selected neutral fill | `--neutral-fill-secondary-rest` |
-| Divider or border | `--neutral-stroke-rest` |
-| Primary text | `--neutral-foreground-rest` |
-| Secondary text | `--neutral-foreground-hint-rest` |
-| Primary action / selected accent | `--accent-fill-rest` |
-| Text on accent fill | `--foreground-on-accent-rest` |
+| Page background | `--colorNeutralBackground2` |
+| Card, dialog, or input surface | `--colorNeutralBackground1` |
+| Raised surface | `--colorNeutralBackground3` |
+| Header/footer surface | `--colorNeutralBackground4` |
+| Row or chip fill | `--colorNeutralBackground3` |
+| Hover fill | `--colorNeutralBackground3Hover` |
+| Selected neutral fill | `--colorSubtleBackgroundSelected` |
+| Divider or border | `--colorNeutralStroke1` (`--colorNeutralStroke2` for card edges) |
+| Primary text | `--colorNeutralForeground1` |
+| Secondary text | `--colorNeutralForeground3` |
+| Primary action / selected brand fill | `--colorBrandBackground` |
+| Text on brand fill | `--colorNeutralForegroundOnBrand` |
+| Link or brand text on neutral surfaces | `--colorBrandForegroundLink` |
+| Brand outline or indicator stripe | `--colorCompoundBrandStroke` |
+| Keyboard focus outline | `--colorStrokeFocus2` |
+| Corner radius (cards / controls) | `--borderRadiusLarge` / `--borderRadiusMedium` |
+| Card / dialog elevation | `--shadow4` / `--shadow64` |
 | Error emphasis | `--error` |
 
-Use `--foreground-on-accent-rest` for text placed on `--accent-fill-rest`.
-Do not use `--accent-foreground-rest` on an accent-filled surface; that token
-is for accent-colored text or icons on a neutral surface.
+Use `--colorNeutralForegroundOnBrand` for text placed on `--colorBrandBackground`.
+Do not use `--colorBrandForeground1` or `--colorBrandForegroundLink` on a
+brand-filled surface; those tokens are for brand-colored text or icons on a
+neutral surface. Fluent 2 tokens are complete CSS values, so do not wrap
+radius or stroke tokens in `calc(... * 1px)`.
 
 ## Typography
 
@@ -85,11 +100,11 @@ the rendered markup contains the intended heading element.
 
 | Purpose | Semantic element and visual style |
 | --- | --- |
-| Route title | One rendered `<h1>` per routable page, styled as `Typography.H1` or equivalent |
-| Product mark / compact page brand | Native non-heading text, or a component whose rendered markup is proven not to be a heading, styled like `Typography.H3`; use a heading-rendering wrapper only when the mark is the page title |
-| Card or section title | Native heading at the next valid level, styled like `Typography.H4` or `Typography.H5` |
-| Body copy | `Typography.Body` or default `FluentLabel` |
-| Metadata / helper text | `--neutral-foreground-hint-rest`, usually `0.85em` to `0.9em` |
+| Route title | One rendered `<h1>` per routable page: `FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true"` or equivalent |
+| Product mark / compact page brand | Native non-heading text, or a component whose rendered markup is proven not to be a heading, styled like `TextSize.Size600` semibold; use a heading-rendering wrapper only when the mark is the page title |
+| Card or section title | Native heading at the next valid level: `FluentText` with `TextTag.H3`–`H5` and `TextSize.Size600`/`Size500`/`Size400`, semibold |
+| Body copy | `FluentText Size="TextSize.Size300"` or default `FluentLabel` |
+| Metadata / helper text | `--colorNeutralForeground3`, usually `0.85em` to `0.9em` |
 | Numeric role counts | `font-variant-numeric: tabular-nums` |
 
 Use the Fluent/system font stack. Do not add custom web fonts for product UI.
@@ -98,23 +113,26 @@ Use the Fluent/system font stack. Do not add custom web fonts for product UI.
 
 ### Neutral UI
 
-- Page background: `--neutral-layer-1`.
-- App chrome: `--neutral-layer-4` with `--neutral-stroke-rest` separators.
-- Cards, rows, role slots, and subtle chips: `--neutral-fill-rest`.
-- Selected list rows: `--neutral-fill-secondary-rest` plus a stronger structural
-  marker, such as a side stripe.
+- Page background: `--colorNeutralBackground2`; cards and dialogs:
+  `--colorNeutralBackground1`.
+- App chrome: `--colorNeutralBackground4` with `--colorNeutralStroke1` separators.
+- Rows, role slots, and subtle chips: `--colorNeutralBackground3`.
+- Selected list rows: `--colorSubtleBackgroundSelected` plus a stronger
+  structural marker, such as a side stripe.
 - Secondary text, timestamps, metadata, and helper copy:
-  `--neutral-foreground-hint-rest`.
+  `--colorNeutralForeground3`.
 
-### Accent
+### Brand
 
-Use `--accent-fill-rest` for:
+Use the Fluent 2 brand tokens for:
 
-- The primary action on a page or card.
-- Selected segmented-control options.
-- Selection outlines where the component does not already provide an
-  appropriate Fluent treatment.
-- Links and compact accent text on neutral surfaces.
+- The primary action on a page or card (`--colorBrandBackground`).
+- Selected segmented-control options (`--colorBrandBackground`).
+- Selection outlines and indicator stripes where the component does not
+  already provide an appropriate Fluent treatment (`--colorCompoundBrandStroke`).
+- Links and compact brand text on neutral surfaces (`--colorBrandForegroundLink`).
+
+Keyboard focus outlines use `--colorStrokeFocus2`, not the brand color.
 
 Avoid using the accent color as generic decoration.
 
@@ -195,9 +213,9 @@ Fluent token usage instead of repeating inline numbers across Razor markup.
 
 | Intent | Component style |
 | --- | --- |
-| Primary submit/create action | `FluentButton Appearance="Appearance.Accent"` |
-| Secondary action, refresh, cancel, back | `Appearance.Outline` |
-| Toolbar, theme, menu, language, icon-like action | `Appearance.Stealth` |
+| Primary submit/create action | `FluentButton Appearance="ButtonAppearance.Primary"` |
+| Secondary action, refresh, cancel, back | `ButtonAppearance.Outline` |
+| Toolbar, theme, menu, language, icon-like action | `ButtonAppearance.Subtle` |
 | Destructive action | Existing button appearance plus `--error` emphasis |
 
 Use one dominant accent action per local surface. Secondary actions should stay
@@ -217,14 +235,14 @@ outline or stealth unless they are the next committed step in the workflow.
 
 Use `ToggleGroup` for mutually exclusive compact choices such as activity,
 difficulty, visibility, and attendance. The selected option uses
-`--accent-fill-rest` with `--foreground-on-accent-rest`.
+`--colorBrandBackground` with `--colorNeutralForegroundOnBrand`.
 
 Do not use font-weight changes as the selected-state signal; they change text
 metrics and make the control feel unstable.
 
 ### Forms
 
-- Use Fluent form components where they exist: `FluentTextField`,
+- Use Fluent form components where they exist: `FluentTextInput`,
   `FluentTextArea`, `FluentSelect`, and `FluentOption`.
 - Use the `.field`, `.field__label`, and `.field__input` harmonizer only where
   Fluent UI lacks the needed native input type.
@@ -244,10 +262,10 @@ metrics and make the control feel unstable.
 
 | Situation | Pattern |
 | --- | --- |
-| Blocking page or card load | `FluentProgressRing` or matching skeleton rows |
-| Inline error | `FluentMessageBar Intent="MessageIntent.Error"` |
-| Warning / constrained action | `FluentMessageBar Intent="MessageIntent.Warning"` |
-| Informational empty state | `FluentMessageBar Intent="MessageIntent.Info"` or `FluentCard` |
+| Blocking page or card load | `FluentSpinner` or matching skeleton rows |
+| Inline error | `FluentMessageBar Intent="MessageBarIntent.Error"` |
+| Warning / constrained action | `FluentMessageBar Intent="MessageBarIntent.Warning"` |
+| Informational empty state | `FluentMessageBar Intent="MessageBarIntent.Info"` or `FluentCard` |
 | Transient operation result | Toast helper |
 
 ## Domain Components
