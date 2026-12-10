@@ -219,6 +219,7 @@ fluent-link.nav-link.nav-link--active {
 }
 
 fluent-button.footer-language__button {
+    min-inline-size: 0;
     min-block-size: 30px;
     padding-inline: 8px;
 }

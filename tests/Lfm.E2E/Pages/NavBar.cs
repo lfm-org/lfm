@@ -13,19 +13,24 @@ public class NavBar(IPage page)
         _page.Locator(".account-menu-trigger");
 
     public ILocator SignOutButton =>
-        _page.Locator(".account-menu").GetByRole(AriaRole.Button, new() { Name = "Sign Out" });
+        _page.Locator(".account-menu").FluentButton("Sign Out");
 
     public ILocator SignInLink =>
-        _page.Locator("fluent-anchor[href='/login']");
+        _page.Locator("fluent-link[href='/login']");
+
+    // Located by class, not role or visible text: hidden-state assertions must
+    // not pass just because the locator matches nothing.
+    public ILocator MobileNavToggle =>
+        _page.Locator("fluent-button.mobile-nav-toggle");
 
     public ILocator RunsLink =>
-        _page.GetByRole(AriaRole.Link, new() { Name = "Runs", Exact = true });
+        _page.FluentLink("Runs", exact: true);
 
     public ILocator GuildLink =>
-        _page.GetByRole(AriaRole.Link, new() { Name = "Guild", Exact = true });
+        _page.FluentLink("Guild", exact: true);
 
     public ILocator CharactersLink =>
-        _page.GetByRole(AriaRole.Link, new() { Name = "Characters", Exact = true });
+        _page.FluentLink("Characters", exact: true);
 
     public async Task<bool> IsSignOutVisibleAsync()
     {
