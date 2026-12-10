@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 LFM contributors
 
+using System.Text.Json;
 using Lfm.E2E.Fixtures;
 using Lfm.E2E.Helpers;
 using Lfm.E2E.Infrastructure;
@@ -214,5 +215,105 @@ public class NavigationSpec(NavigationFixture fixture, ITestOutputHelper output)
         {
             await authContext.CloseAsync();
         }
+    }
+
+    // E2E scope: proves the browser accessibility tree exposes role, name and
+    // current-page state for Fluent v5 controls. Fluent sets roles through
+    // ElementInternals, which Playwright's role engine and aria snapshots cannot
+    // read, so FluentLocators fall back to tag plus text; this spec reads
+    // Chromium's own tree over CDP with no fallback.
+    // Shared data: read-only.
+    [Fact]
+    public async Task FluentControls_ExposeRoleNameAndCurrentPage_InAccessibilityTree()
+    {
+        await Page!.GotoAsync($"{fixture.Stack.AppBaseUrl}/", new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await FindAxNodeAsync(Page, "button", "Sign in with Battle.net");
+
+        var authContext = await AuthHelper.AuthenticatedContextAsync(
+            fixture.Stack.Browser,
+            fixture.Stack.ApiBaseUrl,
+            fixture.Stack.AppBaseUrl);
+        var authPage = await authContext.NewPageAsync();
+
+        try
+        {
+            await authPage.RouteAsync("**/api/v1/battlenet/character-portraits", async route =>
+            {
+                await route.FulfillAsync(new()
+                {
+                    Status = 200,
+                    ContentType = "application/json",
+                    Body = "{\"portraits\":{}}",
+                });
+            });
+            await authPage.GotoAsync($"{fixture.Stack.AppBaseUrl}/runs", new() { WaitUntil = WaitUntilState.NetworkIdle });
+
+            var runs = await FindAxNodeAsync(authPage, "link", "Runs");
+            var guild = await FindAxNodeAsync(authPage, "link", "Guild");
+            var characters = await FindAxNodeAsync(authPage, "link", "Characters");
+
+            // CDP does not report aria-current as an AX property, so read it
+            // from the element backing each accessible link: that element is
+            // the accessible object, not a shadow or inner anchor.
+            Assert.Equal("fluent-link[aria-current=page]", await DescribeBackingElementAsync(authPage, runs));
+            Assert.Equal("fluent-link[aria-current=]", await DescribeBackingElementAsync(authPage, guild));
+            Assert.Equal("fluent-link[aria-current=]", await DescribeBackingElementAsync(authPage, characters));
+        }
+        finally
+        {
+            await authContext.CloseAsync();
+        }
+    }
+
+    /// <summary>
+    /// Waits for exactly one non-ignored node with <paramref name="role"/> and
+    /// <paramref name="name"/> in Chromium's accessibility tree and returns its
+    /// backend DOM node id.
+    /// </summary>
+    private async Task<int> FindAxNodeAsync(IPage page, string role, string name)
+    {
+        var cdp = await page.Context.NewCDPSessionAsync(page);
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        List<int> matches = [];
+        while (DateTime.UtcNow < deadline)
+        {
+            var tree = await cdp.SendAsync("Accessibility.getFullAXTree");
+            matches = tree!.Value.GetProperty("nodes").EnumerateArray()
+                .Where(n => !n.GetProperty("ignored").GetBoolean()
+                    && AxValue(n, "role") == role
+                    && AxValue(n, "name") == name
+                    && n.TryGetProperty("backendDOMNodeId", out _))
+                .Select(n => n.GetProperty("backendDOMNodeId").GetInt32())
+                .ToList();
+            if (matches.Count > 0)
+                break;
+            await page.WaitForTimeoutAsync(250);
+        }
+
+        Output.WriteLine($"[AX] {role} \"{name}\": {matches.Count} node(s)");
+        return Assert.Single(matches);
+    }
+
+    private static string? AxValue(JsonElement node, string property) =>
+        node.TryGetProperty(property, out var value) && value.TryGetProperty("value", out var inner)
+            ? inner.GetString()
+            : null;
+
+    private static async Task<string> DescribeBackingElementAsync(IPage page, int backendNodeId)
+    {
+        var cdp = await page.Context.NewCDPSessionAsync(page);
+        var resolved = await cdp.SendAsync("DOM.resolveNode", new Dictionary<string, object>
+        {
+            ["backendNodeId"] = backendNodeId,
+        });
+        var objectId = resolved!.Value.GetProperty("object").GetProperty("objectId").GetString()!;
+        var described = await cdp.SendAsync("Runtime.callFunctionOn", new Dictionary<string, object>
+        {
+            ["objectId"] = objectId,
+            ["functionDeclaration"] =
+                "function() { return `${this.localName}[aria-current=${this.getAttribute('aria-current') ?? ''}]`; }",
+            ["returnByValue"] = true,
+        });
+        return described!.Value.GetProperty("result").GetProperty("value").GetString()!;
     }
 }
