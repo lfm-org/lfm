@@ -351,7 +351,7 @@ public class LayoutTests : ComponentTestBase
         {
             Assert.NotNull(cut.Find("fluent-button.toolbar-icon-button[aria-label='Switch to light mode']"));
             Assert.NotNull(cut.Find("fluent-button.account-menu-trigger"));
-            Assert.Contains(".toolbar-icon-button::part(control)", cut.Markup);
+            Assert.Contains("fluent-button.toolbar-icon-button {", cut.Markup);
             Assert.Contains("inline-size: 32px;", cut.Markup);
             Assert.Contains("block-size: 32px;", cut.Markup);
             Assert.Contains("padding-inline: 4px 8px;", cut.Markup);
