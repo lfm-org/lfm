@@ -16,16 +16,16 @@
 <AuthorizeView Roles="SiteAdmin">
     <Authorized>
         <FluentStack Class="guild-page-grid" Orientation="Orientation.Vertical" VerticalGap="16">
-            <FluentLabel Typo="Typography.H1">@Loc["guildAdmin.title"]</FluentLabel>
+            <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true">@Loc["guildAdmin.title"]</FluentText>
 
             <FluentCard Class="guild-panel guild-admin-lookup-panel">
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
                     <div>
-                        <FluentLabel Typo="Typography.H4">@Loc["guildAdmin.lookup.title"]</FluentLabel>
+                        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["guildAdmin.lookup.title"]</FluentText>
                         <FluentLabel>@Loc["guildAdmin.lookup.body"]</FluentLabel>
                     </div>
                     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Wrap="true">
-                        <FluentTextField
+                        <FluentTextInput
                             Id="guild-admin-guild-id"
                             Label="@Loc["guildAdmin.guildIdLabel"]"
                             Value="@guildIdInput"
@@ -34,7 +34,7 @@
                             Style="max-width:260px" />
                         <FluentButton
                             Type="ButtonType.Button"
-                            Appearance="Appearance.Accent"
+                            Appearance="ButtonAppearance.Primary"
                             OnClick="@LoadGuildAsync"
                             Disabled="@(loading || saving || string.IsNullOrWhiteSpace(guildIdInput))">
                             @Loc["guildAdmin.loadButton"]
@@ -45,20 +45,20 @@
 
             @if (loadError != null)
             {
-                <FluentMessageBar Intent="MessageIntent.Error">@loadError</FluentMessageBar>
+                <FluentMessageBar Intent="MessageBarIntent.Error">@loadError</FluentMessageBar>
             }
 
             @if (loading)
             {
-                <FluentProgressRing />
+                <FluentSpinner />
             }
 
             @if (guildData is { Guild: not null } && loadedGuildId is not null)
             {
                 <FluentCard Class="guild-panel guild-summary-panel">
                     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-                        <FluentLabel Typo="Typography.H4">@Loc["guildAdmin.summary.title"]</FluentLabel>
-                        <FluentLabel Typo="Typography.H5">@guildData.Guild.Name</FluentLabel>
+                        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["guildAdmin.summary.title"]</FluentText>
+                        <FluentText As="TextTag.H5" Size="TextSize.Size400" Weight="TextWeight.Semibold" Block="true">@guildData.Guild.Name</FluentText>
                         @if (!string.IsNullOrEmpty(guildData.Guild.Slogan))
                         {
                             <FluentLabel>@guildData.Guild.Slogan</FluentLabel>
@@ -91,11 +91,11 @@
 
                 <FluentCard Class="guild-panel guild-settings-panel">
                     <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
-                        <FluentLabel Typo="Typography.H4">@Loc["guildAdmin.overrideSettings"]</FluentLabel>
+                        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["guildAdmin.overrideSettings"]</FluentText>
 
                         @if (!guildData.Setup.RankDataFresh)
                         {
-                            <FluentMessageBar Intent="MessageIntent.Error">@Loc["guildAdmin.rankSyncStale"]</FluentMessageBar>
+                            <FluentMessageBar Intent="MessageBarIntent.Error">@Loc["guildAdmin.rankSyncStale"]</FluentMessageBar>
                         }
 
                         <GuildSettingsEditor

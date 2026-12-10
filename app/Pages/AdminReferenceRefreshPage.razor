@@ -17,19 +17,19 @@
 <AuthorizeView Roles="SiteAdmin">
     <Authorized>
         <FluentStack Orientation="Orientation.Vertical" VerticalGap="16" Style="max-inline-size:640px">
-            <FluentLabel Typo="Typography.H1">@Loc["adminReference.title"]</FluentLabel>
+            <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true">@Loc["adminReference.title"]</FluentText>
 
             <FluentCard>
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
                     <FluentLabel>@Loc["adminReference.description"]</FluentLabel>
 
-                    <FluentMessageBar Class="admin-reference-status" Intent="MessageIntent.Info">
+                    <FluentMessageBar Class="admin-reference-status" Intent="MessageBarIntent.Info">
                         @RefreshStatusText
                     </FluentMessageBar>
 
                     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8">
                         <FluentButton
-                            Appearance="Appearance.Accent"
+                            Appearance="ButtonAppearance.Primary"
                             OnClick="@RefreshAsync"
                             Disabled="@_refreshing"
                             aria-label="@Loc["adminReference.refreshButton"]">
@@ -37,7 +37,7 @@
                         </FluentButton>
                         @if (_refreshing)
                         {
-                            <FluentProgressRing />
+                            <FluentSpinner />
                         }
                     </FluentStack>
 
@@ -54,14 +54,14 @@
 
                     @if (_error is not null)
                     {
-                        <FluentMessageBar Intent="MessageIntent.Error">
+                        <FluentMessageBar Intent="MessageBarIntent.Error">
                             @_error
                         </FluentMessageBar>
                     }
 
                     @if (_lastResult is not null)
                     {
-                        <FluentLabel Typo="Typography.H4">@Loc["adminReference.resultsHeading"]</FluentLabel>
+                        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["adminReference.resultsHeading"]</FluentText>
                         @* Wrap the table in an overflow-inline scroll region so it stays
                            reachable at narrow viewports and is announced as a scrollable
                            landmark to assistive tech (matches InstancesPage convention —
