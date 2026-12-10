@@ -43,7 +43,7 @@ public class RunsPageCssContractTests
     {
         var css = File.ReadAllText(FindRepoFile("app", "Pages", "RunsPage.razor.css"));
 
-        Assert.Contains(".run-detail-main ::deep fluent-card.run-detail-card--artwork", css);
+        Assert.Contains(".run-detail-main ::deep .fluent-card.run-detail-card--artwork", css);
         Assert.Contains("padding: 0;", css);
         Assert.Contains("overflow: hidden;", css);
     }
