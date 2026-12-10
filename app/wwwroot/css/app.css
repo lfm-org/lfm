@@ -336,9 +336,12 @@ fluent-button.footer-language--active {
     inline-size: 100%;
 }
 
+/* div.fluent-card qualifier: the Fluent card border rule (.fluent-card:not([appearance]))
+   loads later and would otherwise win. */
+div.fluent-card.danger-zone,
 .danger-zone {
     inline-size: 100%;
-    border: 1px solid var(--error);
+    border: 1px solid var(--colorStatusDangerBorder2);
 }
 
 .guild-page-grid,
