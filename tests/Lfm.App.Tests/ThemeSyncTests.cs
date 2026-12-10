@@ -13,6 +13,8 @@ public class ThemeSyncTests : ComponentTestBase
 {
     private const string FluentSetThemeMode = "Blazor.theme.setThemeMode";
     private const string StoreTheme = "lfmSetStoredTheme";
+    private const string ReadStoredTheme = "lfmGetStoredTheme";
+    private const string FluentClearStoredSettings = "Blazor.theme.clearStoredThemeSettings";
 
     [Fact]
     public void First_Render_Applies_Mode_Without_Persisting()
@@ -22,6 +24,27 @@ public class ThemeSyncTests : ComponentTestBase
         var applied = JSInterop.VerifyInvoke(FluentSetThemeMode);
         Assert.Equal("dark", applied.Arguments[0]);
         JSInterop.VerifyNotInvoke(StoreTheme);
+    }
+
+    [Fact]
+    public void First_Render_Without_Stored_Choice_Clears_Fluent_Stored_Settings()
+    {
+        // Fluent stores every applied mode and then ignores OS changes; with no
+        // explicit LFM choice the browser preference must keep winning.
+        Render<ThemeSync>();
+
+        JSInterop.VerifyInvoke(FluentClearStoredSettings);
+    }
+
+    [Fact]
+    public void First_Render_With_Stored_Choice_Keeps_Fluent_Stored_Settings()
+    {
+        JSInterop.Setup<string?>(ReadStoredTheme).SetResult("{\"mode\":\"light\"}");
+
+        Render<ThemeSync>();
+
+        JSInterop.VerifyInvoke(FluentSetThemeMode);
+        JSInterop.VerifyNotInvoke(FluentClearStoredSettings);
     }
 
     [Fact]
@@ -48,6 +71,8 @@ public class ThemeSyncTests : ComponentTestBase
             Assert.Equal(2, applied.Count);
             Assert.Equal("light", applied[1].Arguments[0]);
             Assert.Equal("{\"mode\":\"light\"}", JSInterop.VerifyInvoke(StoreTheme).Arguments[0]);
+            // Only the startup apply clears Fluent's copy; the toggle keeps it.
+            JSInterop.VerifyInvoke(FluentClearStoredSettings, calledTimes: 1);
         });
     }
 
