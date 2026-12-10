@@ -195,6 +195,57 @@ public class RunsSpec(RunsFixture fixture, ITestOutputHelper output)
             .ToBeVisibleAsync(new() { Timeout = 10000 });
     }
 
+    // E2E scope: proves raised run-detail surfaces render lighter than the page in the dark theme.
+    // Cheaper lanes cannot prove this because only a browser resolves prefers-color-scheme and the
+    // Fluent 2 token cascade into computed colours. In Fluent 2 dark, colorNeutralBackground3 is
+    // darker than the colorNeutralBackground2 page, which made rows and panels look sunken.
+    // Shared data: read-only.
+    [Fact]
+    public async Task RunDetail_DarkScheme_RaisedSurfacesAreLighterThanPage()
+    {
+        // No stored lfm-theme, so the app follows the browser's prefers-color-scheme.
+        var darkContext = await fixture.Stack.Browser.NewContextAsync(new() { ColorScheme = ColorScheme.Dark });
+        try
+        {
+            var page = await darkContext.NewPageAsync();
+            await AuthHelper.AuthenticatePageAsync(
+                page, fixture.Stack.ApiBaseUrl, fixture.Stack.AppBaseUrl,
+                redirect: $"/runs/{Uri.EscapeDataString(DefaultSeed.TestRunId)}");
+
+            var runsPage = new RunsPage(page);
+            await Assertions.Expect(runsPage.RosterCharacterRows.First).ToBeVisibleAsync(new() { Timeout = 15000 });
+            await Assertions.Expect(runsPage.SignupSurface).ToBeVisibleAsync(new() { Timeout = 15000 });
+
+            var pageLuminance = await BackgroundLuminanceAsync(page.Locator("body"));
+            var rowLuminance = await BackgroundLuminanceAsync(runsPage.RosterCharacterRows.First);
+            var signupLuminance = await BackgroundLuminanceAsync(runsPage.SignupSurface);
+            Log($"Dark luminance: page={pageLuminance:F4} row={rowLuminance:F4} signup={signupLuminance:F4}");
+
+            Assert.True(pageLuminance < 0.1, $"Expected a dark page background, got luminance {pageLuminance:F4}.");
+            Assert.True(rowLuminance > pageLuminance,
+                $"Roster row ({rowLuminance:F4}) must be lighter than the page ({pageLuminance:F4}) in dark mode.");
+            Assert.True(signupLuminance > pageLuminance,
+                $"Signup surface ({signupLuminance:F4}) must be lighter than the page ({pageLuminance:F4}) in dark mode.");
+        }
+        finally
+        {
+            await darkContext.CloseAsync();
+        }
+    }
+
+    // WCAG relative luminance of an element's computed background colour.
+    private static Task<double> BackgroundLuminanceAsync(ILocator locator) =>
+        locator.EvaluateAsync<double>(
+            """
+            el => {
+                const [r, g, b] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3)
+                    .map(Number)
+                    .map(v => v / 255)
+                    .map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+            """);
+
     // E2E scope: proves the edit route renders the seeded roster in the browser.
     // Cheaper lanes cannot prove this because routed edit-page hydration composes auth, API, and UI state.
     // Shared data: read-only.
