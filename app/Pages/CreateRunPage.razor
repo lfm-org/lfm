@@ -22,16 +22,16 @@
 <PageTitle>@Loc["createRun.title"]</PageTitle>
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="16" Style="max-inline-size:640px">
-    <FluentLabel Typo="Typography.H1">@Loc["createRun.title"]</FluentLabel>
+    <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true">@Loc["createRun.title"]</FluentText>
 
     @if (_loadError is not null)
     {
-        <FluentMessageBar Intent="MessageIntent.Error">@_loadError</FluentMessageBar>
+        <FluentMessageBar Intent="MessageBarIntent.Error">@_loadError</FluentMessageBar>
     }
 
     @if (_loading)
     {
-        <FluentProgressRing />
+        <FluentSpinner />
     }
     else
     {
@@ -69,13 +69,14 @@
                             <FluentSelect Id="instance-select"
                                           Label="@Loc["createRun.instance"]"
                                           TOption="string"
+                                          TValue="string"
                                           Value="@_form.InstanceId.ToString()"
                                           ValueChanged="@HandleInstanceChanged"
                                           Disabled="@_submitting">
-                                <FluentOption Value="0">@Loc["createRun.selectInstance"]</FluentOption>
+                                <FluentOption TValue="string" Value="@("0")">@Loc["createRun.selectInstance"]</FluentOption>
                                 @foreach (var opt in _form.FilteredInstances)
                                 {
-                                    <FluentOption Value="@opt.InstanceId.ToString()">@opt.Name</FluentOption>
+                                    <FluentOption TValue="string" Value="@opt.InstanceId.ToString()">@opt.Name</FluentOption>
                                 }
                             </FluentSelect>
                         }
@@ -118,7 +119,7 @@
                                        FluentButton Title maps into aria-label, so the tooltip lives
                                        on a wrapper instead. *@
                                     <span title="@Loc["createRun.keyLevel.wnlDescription"]">
-                                        <FluentButton Appearance="Appearance.Outline"
+                                        <FluentButton Appearance="ButtonAppearance.Outline"
                                                       OnClick="@(() => _form.KeystoneLevel = 10)"
                                                       Disabled="@_submitting">
                                             @Loc["createRun.keyLevel.wnl"]
@@ -159,7 +160,7 @@
                         }
                         else
                         {
-                            <FluentButton Appearance="Appearance.Stealth"
+                            <FluentButton Appearance="ButtonAppearance.Subtle"
                                           OnClick="@(() => _form.ShowSignupClose = true)"
                                           Disabled="@_submitting">
                                 @Loc["createRun.addSignupDeadline"]
@@ -177,7 +178,7 @@
                                             Value="@_form.Description"
                                             ValueChanged="@(v => _form.Description = v ?? string.Empty)"
                                             Disabled="@_submitting"
-                                            Rows="5"
+                                            Height="7.25rem"
                                             Resize="TextAreaResize.Vertical"
                                             @attributes="DescriptionAttrs" />
                             <small class="field__hint">@(Loc["createRun.description.charCount", _form.Description.Length])</small>
@@ -190,14 +191,14 @@
                     <div class="run-form-section__fields">
                         @if (CreateDisabledReason is { } submitReason)
                         {
-                            <FluentMessageBar Class="run-submit-reason" Intent="MessageIntent.Warning">
+                            <FluentMessageBar Class="run-submit-reason" Intent="MessageBarIntent.Warning">
                                 @submitReason
                             </FluentMessageBar>
                         }
 
                         @if (_inlineError is not null)
                         {
-                            <FluentMessageBar Intent="MessageIntent.Error">
+                            <FluentMessageBar Intent="MessageBarIntent.Error">
                                 @foreach (var m in _inlineError.Messages)
                                 {
                                     <div>@m</div>
@@ -206,12 +207,12 @@
                         }
 
                         <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Wrap="true">
-                            <FluentButton Appearance="Appearance.Accent"
+                            <FluentButton Appearance="ButtonAppearance.Primary"
                                           OnClick="@HandleSubmit"
                                           Disabled="@(!_form.CanSubmit || !CanCreateRun || _submitting)">
                                 @(_submitting ? Loc["createRun.creating"] : Loc["createRun.submit"])
                             </FluentButton>
-                            <FluentButton Appearance="Appearance.Outline"
+                            <FluentButton Appearance="ButtonAppearance.Outline"
                                           OnClick="@(() => Nav.NavigateTo("/runs"))"
                                           Disabled="@_submitting">
                                 @Loc["createRun.cancel"]
