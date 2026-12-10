@@ -55,12 +55,14 @@ public static class AccessibilityHelper
     {
         var results = await page.RunAxe(WcagOptions);
         var violationCount = 0;
+        var exemptCount = 0;
 
         foreach (var v in results.Violations)
         {
             var nodes = v.Id == "color-contrast"
                 ? await WithoutDisabledFluentControlsAsync(page, output, v.Nodes)
                 : v.Nodes.ToList();
+            exemptCount += v.Nodes.Count() - nodes.Count;
             if (nodes.Count == 0)
             {
                 continue;
@@ -87,7 +89,8 @@ public static class AccessibilityHelper
 
         Assert.True(
             violationCount == 0,
-            $"page {context ?? page.Url} has WCAG 2.2 AA violations");
+            $"page {context ?? page.Url} has {violationCount} WCAG 2.2 AA violation rule(s) " +
+            $"({exemptCount} disabled-Fluent color-contrast node(s) exempted)");
     }
 
     /// <summary>
@@ -97,8 +100,15 @@ public static class AccessibilityHelper
     /// <c>fluent-button</c> host while the text sits in its shadow DOM, so
     /// axe reports it. Drop only those color-contrast nodes whose shadow host
     /// is a disabled Fluent control.
+    /// <para>
+    /// The host selector must match exactly one element, so a stale or
+    /// ambiguous selector never exempts an enabled control. Only nodes in the
+    /// top-level document qualify: for a node inside an iframe the host lives
+    /// in a nested document that a top-level query cannot reach, so those
+    /// violations are kept (the app renders no iframes).
+    /// </para>
     /// </summary>
-    private static async Task<List<AxeResultNode>> WithoutDisabledFluentControlsAsync(
+    internal static async Task<List<AxeResultNode>> WithoutDisabledFluentControlsAsync(
         IPage page,
         ITestOutputHelper output,
         IEnumerable<AxeResultNode> nodes)
@@ -106,7 +116,8 @@ public static class AccessibilityHelper
         var kept = new List<AxeResultNode>();
         foreach (var node in nodes)
         {
-            var shadowPath = node.Target.FrameShadowSelectors?.FirstOrDefault();
+            var frames = node.Target.FrameShadowSelectors;
+            var shadowPath = frames is { Count: 1 } ? frames[0] : null;
             if (shadowPath is { Count: > 1 } &&
                 await page.EvaluateAsync<bool>(DisabledFluentHostScript, shadowPath[0]))
             {
@@ -123,9 +134,10 @@ public static class AccessibilityHelper
     private const string DisabledFluentHostScript =
         """
         selector => {
-          const host = document.querySelector(selector);
-          return !!host &&
-            host.localName.startsWith('fluent-') &&
+          const matches = document.querySelectorAll(selector);
+          if (matches.length !== 1) return false;
+          const host = matches[0];
+          return host.localName.startsWith('fluent-') &&
             host.matches(':disabled, [disabled]');
         }
         """;
