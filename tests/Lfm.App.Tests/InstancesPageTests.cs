@@ -23,7 +23,7 @@ public class InstancesPageTests : ComponentTestBase
 
         var cut = Render<InstancesPage>();
 
-        Assert.NotEmpty(cut.FindAll("fluent-progress-ring"));
+        Assert.NotEmpty(cut.FindAll(FluentLoadingSelector));
     }
 
     [Fact]

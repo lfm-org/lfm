@@ -74,7 +74,7 @@ public class LayoutTests : ComponentTestBase
 
         cut.WaitForAssertion(() =>
         {
-            var active = cut.Find(".desktop-nav fluent-anchor.nav-link--active");
+            var active = cut.Find($".desktop-nav {FluentLinkSelector}.nav-link--active");
             Assert.Contains(Loc("nav.guild"), active.TextContent);
             Assert.Equal("page", active.GetAttribute("aria-current"));
         });
