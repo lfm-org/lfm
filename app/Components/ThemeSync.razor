@@ -1,0 +1,48 @@
+@implements IDisposable
+@inject IThemeService ThemeService
+@inject Microsoft.FluentUI.AspNetCore.Components.IThemeService FluentTheme
+@inject IJSRuntime JS
+
+@code {
+    // Renders nothing: applies LFM's ThemeService mode to Fluent UI v5's CSS-variable
+    // theme and persists the user's explicit choices. The startup mode (stored choice
+    // or prefers-color-scheme, resolved in Program.cs) is applied but not persisted,
+    // so the browser preference keeps winning until the user toggles.
+
+    protected override void OnInitialized()
+    {
+        ThemeService.OnChange += OnThemeChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await ApplyAsync(persist: false);
+        }
+    }
+
+    private void OnThemeChanged() => _ = InvokeAsync(() => ApplyAsync(persist: true));
+
+    private async Task ApplyAsync(bool persist)
+    {
+        var mode = ThemeService.Mode;
+        try
+        {
+            await FluentTheme.SetThemeAsync(mode);
+            if (persist)
+            {
+                await JS.InvokeVoidAsync("lfmSetStoredTheme", Lfm.App.Services.ThemeStorage.Serialize(mode));
+            }
+        }
+        catch (JSException)
+        {
+            // Theme JS unavailable (e.g. localStorage blocked): keep the current look.
+        }
+    }
+
+    public void Dispose()
+    {
+        ThemeService.OnChange -= OnThemeChanged;
+    }
+}
