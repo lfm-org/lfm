@@ -4,9 +4,9 @@
     inline-size: 1.5rem;
     block-size: 1.5rem;
     border-radius: 50%;
-    border: 1px solid var(--neutral-stroke-rest);
-    color: var(--neutral-foreground-rest);
-    background: var(--neutral-fill-rest);
+    border: 1px solid var(--colorNeutralStroke1);
+    color: var(--colorNeutralForeground1);
+    background: var(--colorNeutralBackground3);
     font-size: 0.7rem;
     font-weight: 700;
     overflow: hidden;
