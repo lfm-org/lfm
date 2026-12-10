@@ -119,7 +119,7 @@ public class RunsPagesTests : ComponentTestBase
 
         var cut = Render<RunsPage>();
 
-        Assert.NotEmpty(cut.FindAll("fluent-progress-ring"));
+        Assert.NotEmpty(cut.FindAll(FluentLoadingSelector));
     }
 
     [Fact]
@@ -564,7 +564,7 @@ public class RunsPagesTests : ComponentTestBase
         var cut = Render<App>();
 
         Assert.Contains(Loc("guild.checkingSetup"), cut.Markup);
-        Assert.NotEmpty(cut.FindAll("fluent-progress-ring"));
+        Assert.NotEmpty(cut.FindAll(FluentLoadingSelector));
         Assert.Equal("/runs", new Uri(nav.Uri).AbsolutePath);
     }
 
@@ -593,11 +593,9 @@ public class RunsPagesTests : ComponentTestBase
 
     private IElement FindSignupSelect(IRenderedComponent<RunsPage> cut, string label)
     {
-        var selects = cut.FindAll("fluent-select");
+        var selects = cut.FindAll(FluentSelectSelector);
         var labelled = selects
-            .Where(select =>
-                select.GetAttribute("label") == label ||
-                select.TextContent.Contains(label, StringComparison.Ordinal))
+            .Where(select => IsFluentSelectLabelled(select, label))
             .ToList();
         if (labelled.Count == 1)
             return labelled[0];
@@ -870,7 +868,7 @@ public class RunsPagesTests : ComponentTestBase
         Assert.Contains("Holy", FindSignupSelect(cut, Loc("runs.signup.spec")).TextContent);
         Assert.Contains("Shadow", FindSignupSelect(cut, Loc("runs.signup.spec")).TextContent);
 
-        FindSignupSelect(cut, Loc("runs.signup.spec")).Change("258");
+        SelectFluentOption(FindSignupSelect(cut, Loc("runs.signup.spec")), "258");
         var submitButton = cut.FindAll("fluent-button")
             .Single(b => b.TextContent.Contains(Loc("runs.signup.action"), StringComparison.Ordinal));
         submitButton.Click();
@@ -1089,8 +1087,8 @@ public class RunsPagesTests : ComponentTestBase
         cut.WaitForAssertion(() =>
             Assert.Contains("Borin - Silvermoon", FindSignupSelect(cut, Loc("runs.signup.character")).TextContent));
 
-        FindSignupSelect(cut, Loc("runs.signup.character")).Change("eu-silvermoon-borin");
-        FindSignupSelect(cut, Loc("runs.signup.spec")).Change("72");
+        SelectFluentOption(FindSignupSelect(cut, Loc("runs.signup.character")), "eu-silvermoon-borin");
+        SelectFluentOption(FindSignupSelect(cut, Loc("runs.signup.spec")), "72");
         cut.FindAll("fluent-button")
             .Single(b => b.TextContent.Contains(Loc("runs.signup.back"), StringComparison.Ordinal))
             .Click();
@@ -1465,8 +1463,8 @@ public class RunsPagesTests : ComponentTestBase
         var main = cut.Find("[data-testid='run-detail-main']");
         var rail = cut.Find("[data-testid='run-signup-rail']");
 
-        Assert.NotNull(summary.Closest("fluent-card"));
-        Assert.Null(roster.Closest("fluent-card"));
+        Assert.NotNull(summary.Closest(FluentCardSelector));
+        Assert.Null(roster.Closest(FluentCardSelector));
         Assert.NotNull(main);
         Assert.NotNull(rail);
         Assert.Equal("run-detail-main", summary.Closest("[data-testid='run-detail-main']")?.GetAttribute("data-testid"));
@@ -1549,7 +1547,7 @@ public class RunsPagesTests : ComponentTestBase
         {
             var detailSummary = cut.Find("[data-testid='run-detail-summary']");
             Assert.Contains("run-detail-summary--artwork", detailSummary.ClassName ?? "");
-            Assert.Contains("run-detail-card--artwork", detailSummary.Closest("fluent-card")?.ClassName ?? "");
+            Assert.Contains("run-detail-card--artwork", detailSummary.Closest(FluentCardSelector)?.ClassName ?? "");
             var artworkLayers = cut.FindAll("[data-testid='run-detail-artwork-layer']");
             Assert.Equal(2, artworkLayers.Count);
             var activeLayer = artworkLayers.Single(l => (l.ClassName ?? "").Contains("run-detail-artwork-layer--active", StringComparison.Ordinal));
@@ -2072,7 +2070,7 @@ public class RunsPagesTests : ComponentTestBase
 
         var cut = Render<CreateRunPage>();
 
-        Assert.NotEmpty(cut.FindAll("fluent-progress-ring"));
+        Assert.NotEmpty(cut.FindAll(FluentLoadingSelector));
     }
 
     [Fact]
@@ -2440,7 +2438,7 @@ public class RunsPagesTests : ComponentTestBase
 
         var cut = Render<EditRunPage>(p => p.Add(x => x.RunId, "run-1"));
 
-        Assert.NotEmpty(cut.FindAll("fluent-progress-ring"));
+        Assert.NotEmpty(cut.FindAll(FluentLoadingSelector));
     }
 
     [Fact]
