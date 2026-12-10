@@ -7,27 +7,27 @@ namespace Lfm.App.Services;
 
 public interface IThemeService
 {
-    DesignThemeModes Mode { get; }
+    ThemeMode Mode { get; }
     event Action? OnChange;
     void Toggle();
-    void SetMode(DesignThemeModes mode);
+    void SetMode(ThemeMode mode);
 }
 
 public sealed class ThemeService : IThemeService
 {
-    public DesignThemeModes Mode { get; private set; } = DesignThemeModes.Dark;
+    public ThemeMode Mode { get; private set; } = ThemeMode.Dark;
 
     public event Action? OnChange;
 
     public void Toggle()
     {
-        Mode = Mode == DesignThemeModes.Dark
-            ? DesignThemeModes.Light
-            : DesignThemeModes.Dark;
+        Mode = Mode == ThemeMode.Dark
+            ? ThemeMode.Light
+            : ThemeMode.Dark;
         OnChange?.Invoke();
     }
 
-    public void SetMode(DesignThemeModes mode)
+    public void SetMode(ThemeMode mode)
     {
         if (Mode != mode)
         {

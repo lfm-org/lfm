@@ -3,6 +3,7 @@
 
 using Lfm.App.Services;
 using Microsoft.FluentUI.AspNetCore.Components;
+using ThemeService = Lfm.App.Services.ThemeService;
 using Xunit;
 
 namespace Lfm.App.Tests;
@@ -14,7 +15,7 @@ public class ThemeServiceTests
     {
         var sut = new ThemeService();
 
-        Assert.Equal(DesignThemeModes.Dark, sut.Mode);
+        Assert.Equal(ThemeMode.Dark, sut.Mode);
     }
 
     [Fact]
@@ -24,7 +25,7 @@ public class ThemeServiceTests
 
         sut.Toggle();
 
-        Assert.Equal(DesignThemeModes.Light, sut.Mode);
+        Assert.Equal(ThemeMode.Light, sut.Mode);
     }
 
     [Fact]
@@ -35,7 +36,7 @@ public class ThemeServiceTests
         sut.Toggle();
         sut.Toggle();
 
-        Assert.Equal(DesignThemeModes.Dark, sut.Mode);
+        Assert.Equal(ThemeMode.Dark, sut.Mode);
     }
 
     [Fact]
@@ -43,9 +44,9 @@ public class ThemeServiceTests
     {
         var sut = new ThemeService();
 
-        sut.SetMode(DesignThemeModes.Light);
+        sut.SetMode(ThemeMode.Light);
 
-        Assert.Equal(DesignThemeModes.Light, sut.Mode);
+        Assert.Equal(ThemeMode.Light, sut.Mode);
     }
 
     [Fact]
@@ -55,10 +56,10 @@ public class ThemeServiceTests
         var changeCount = 0;
         sut.OnChange += () => changeCount++;
 
-        sut.SetMode(DesignThemeModes.Dark);
+        sut.SetMode(ThemeMode.Dark);
 
         Assert.Equal(0, changeCount);
-        Assert.Equal(DesignThemeModes.Dark, sut.Mode);
+        Assert.Equal(ThemeMode.Dark, sut.Mode);
     }
 
     [Fact]
@@ -80,7 +81,7 @@ public class ThemeServiceTests
         var changeCount = 0;
         sut.OnChange += () => changeCount++;
 
-        sut.SetMode(DesignThemeModes.Light);
+        sut.SetMode(ThemeMode.Light);
 
         Assert.Equal(1, changeCount);
     }
@@ -92,7 +93,7 @@ public class ThemeServiceTests
         var changeCount = 0;
         sut.OnChange += () => changeCount++;
 
-        sut.SetMode(DesignThemeModes.Dark);
+        sut.SetMode(ThemeMode.Dark);
 
         Assert.Equal(0, changeCount);
     }
