@@ -168,7 +168,7 @@ public class PerformanceSpec(RunsFixture fixture, ITestOutputHelper output)
                             new System.Text.RegularExpressions.Regex(@"/login\?redirect=%2Fruns"),
                             new() { Timeout = 15000 });
                         await Assertions.Expect(
-                                measuredPage.GetByRole(AriaRole.Button, new() { Name = "Sign in with Battle.net" }))
+                                measuredPage.FluentButton("Sign in with Battle.net"))
                             .ToBeVisibleAsync(new() { Timeout = 15000 });
                         await WaitForNetworkIdleAsync(measuredPage);
                     }));
