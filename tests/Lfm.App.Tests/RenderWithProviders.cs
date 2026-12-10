@@ -3,6 +3,7 @@
 
 using System.Globalization;
 using System.Text.Json;
+using AngleSharp.Dom;
 using Bunit;
 using Lfm.App.Auth;
 using Lfm.App.i18n;
@@ -76,6 +77,33 @@ public abstract class ComponentTestBase : BunitContext
         var localeService = Services.GetRequiredService<ILocaleService>();
         localeService.SetLocale(locale);
     }
+
+    // Fluent UI renders its components as library-specific markup. Specs reach that
+    // markup through these seams so a Fluent UI major upgrade changes one place.
+
+    /// <summary>Element rendered by <c>FluentProgressRing</c>.</summary>
+    protected const string FluentLoadingSelector = "fluent-progress-ring";
+
+    /// <summary>Element rendered by <c>FluentAnchor</c>.</summary>
+    protected const string FluentLinkSelector = "fluent-anchor";
+
+    /// <summary>Element rendered by <c>FluentCard</c>.</summary>
+    protected const string FluentCardSelector = "fluent-card";
+
+    /// <summary>Element rendered by <c>FluentSelect</c>.</summary>
+    protected const string FluentSelectSelector = "fluent-select";
+
+    /// <summary>
+    /// True when the Fluent select element carries <paramref name="label"/> as its label.
+    /// </summary>
+    protected static bool IsFluentSelectLabelled(IElement select, string label) =>
+        select.GetAttribute("label") == label ||
+        select.TextContent.Contains(label, StringComparison.Ordinal);
+
+    /// <summary>
+    /// Chooses the option whose value is <paramref name="value"/> on a Fluent select element.
+    /// </summary>
+    protected static void SelectFluentOption(IElement select, string value) => select.Change(value);
 }
 
 internal sealed class DefaultMeClient : IMeClient

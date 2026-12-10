@@ -75,13 +75,13 @@ public class AdminReferenceRefreshPageTests : ComponentTestBase
         Services.AddSingleton(client.Object);
 
         var cut = Render<AdminReferenceRefreshPage>();
-        cut.Find("fluent-button").Click();
+        RefreshButton(cut).Click();
 
         cut.WaitForAssertion(() =>
         {
             var status = cut.Find(".admin-reference-status");
             Assert.Contains(Loc("adminReference.status.refreshing"), status.TextContent);
-            Assert.True(cut.Find("fluent-button").HasAttribute("disabled"));
+            Assert.True(RefreshButton(cut).HasAttribute("disabled"));
         });
 
         tcs.SetResult(new WowReferenceRefreshResponse([]));
@@ -103,7 +103,7 @@ public class AdminReferenceRefreshPageTests : ComponentTestBase
         Services.AddSingleton(client.Object);
 
         var cut = Render<AdminReferenceRefreshPage>();
-        cut.Find("fluent-button").Click();
+        RefreshButton(cut).Click();
 
         cut.WaitForAssertion(() =>
         {
@@ -127,7 +127,7 @@ public class AdminReferenceRefreshPageTests : ComponentTestBase
         Services.AddSingleton(client.Object);
 
         var cut = Render<AdminReferenceRefreshPage>();
-        cut.Find("fluent-button").Click();
+        RefreshButton(cut).Click();
 
         cut.WaitForAssertion(() =>
         {
@@ -150,7 +150,7 @@ public class AdminReferenceRefreshPageTests : ComponentTestBase
         Services.AddSingleton(client.Object);
 
         var cut = Render<AdminReferenceRefreshPage>();
-        cut.Find("fluent-button").Click();
+        RefreshButton(cut).Click();
 
         cut.WaitForAssertion(() =>
         {
@@ -171,7 +171,7 @@ public class AdminReferenceRefreshPageTests : ComponentTestBase
         Services.AddSingleton(client.Object);
 
         var cut = Render<AdminReferenceRefreshPage>();
-        cut.Find("fluent-button").Click();
+        RefreshButton(cut).Click();
 
         cut.WaitForAssertion(() =>
         {
@@ -180,4 +180,8 @@ public class AdminReferenceRefreshPageTests : ComponentTestBase
             Assert.Contains(Loc("adminReference.status.failed"), cut.Find(".admin-reference-status").TextContent);
         });
     }
+
+    // Located by accessible name: message bars can render their own dismiss buttons.
+    private AngleSharp.Dom.IElement RefreshButton(IRenderedComponent<AdminReferenceRefreshPage> cut) =>
+        cut.Find($"fluent-button[aria-label='{Loc("adminReference.refreshButton")}']");
 }

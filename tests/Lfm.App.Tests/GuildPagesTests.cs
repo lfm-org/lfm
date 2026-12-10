@@ -50,7 +50,7 @@ public class GuildPagesTests : ComponentTestBase
 
         var cut = Render<GuildPage>();
 
-        Assert.NotEmpty(cut.FindAll("fluent-progress-ring"));
+        Assert.NotEmpty(cut.FindAll(FluentLoadingSelector));
     }
 
     [Fact]
