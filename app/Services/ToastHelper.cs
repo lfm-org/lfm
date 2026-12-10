@@ -6,18 +6,23 @@ using Microsoft.FluentUI.AspNetCore.Components;
 namespace Lfm.App.Services;
 
 /// <summary>
-/// Convenience wrapper around <see cref="IToastService"/> for common
+/// Convenience wrapper around <see cref="INotificationService"/> for common
 /// success/error toast notifications.
 /// </summary>
-public sealed class ToastHelper(IToastService toastService)
+/// <remarks>
+/// Fluent UI v5's <c>Show*ToastAsync</c> tasks complete only when the toast
+/// closes, so they are deliberately not awaited: callers keep the
+/// fire-and-forget behaviour of the v4 <c>IToastService</c>.
+/// </remarks>
+public sealed class ToastHelper(INotificationService notificationService)
 {
     public void ShowSuccess(string message)
     {
-        toastService.ShowSuccess(message);
+        _ = notificationService.ShowSuccessToastAsync(message);
     }
 
     public void ShowError(string message)
     {
-        toastService.ShowError(message);
+        _ = notificationService.ShowErrorToastAsync(message);
     }
 }
