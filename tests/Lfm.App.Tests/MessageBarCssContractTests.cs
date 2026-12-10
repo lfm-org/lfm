@@ -22,7 +22,7 @@ public class MessageBarCssContractTests
         Assert.Contains("max-inline-size: 100%;", rule);
     }
 
-    private static string ExtractRule(string css, string selector)
+    internal static string ExtractRule(string css, string selector)
     {
         var selectorStart = css.IndexOf(selector, StringComparison.Ordinal);
         Assert.True(selectorStart >= 0, $"Missing CSS selector {selector}.");
