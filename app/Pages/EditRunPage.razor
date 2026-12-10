@@ -240,7 +240,7 @@
                         <FluentButton Appearance="ButtonAppearance.Outline"
                                       OnClick="@ShowDeleteConfirm"
                                       Disabled="@(_saving || _deleting)"
-                                      Style="color:var(--error)">
+                                      Style="color:var(--colorStatusDangerForeground1)">
                             @(_deleting ? Loc["editRun.deleting"] : Loc["editRun.deleteRun"])
                         </FluentButton>
                     </FluentStack>
@@ -258,7 +258,7 @@
                         <FluentButton Appearance="ButtonAppearance.Primary"
                                       OnClick="@HandleDelete"
                                       Disabled="@(_saving || _deleting)"
-                                      Style="background:var(--error)">
+                                      Style="background:var(--colorStatusDangerBackground3)">
                             @(_deleting ? Loc["editRun.deleting"] : Loc["editRun.yesDelete"])
                         </FluentButton>
                         <FluentButton Appearance="ButtonAppearance.Outline"
