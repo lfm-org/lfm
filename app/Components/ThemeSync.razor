@@ -5,9 +5,13 @@
 
 @code {
     // Renders nothing: applies LFM's ThemeService mode to Fluent UI v5's CSS-variable
-    // theme and persists the user's explicit choices. The startup mode (stored choice
-    // or prefers-color-scheme, resolved in Program.cs) is applied but not persisted,
-    // so the browser preference keeps winning until the user toggles.
+    // theme and persists the user's explicit choices to `lfm-theme`, the source of
+    // truth. Fluent's SetThemeAsync also stores the mode in its own
+    // `fluentui-blazor:theme-settings` key, which Fluent reapplies before boot and
+    // which makes it ignore later OS colour-scheme changes. That copy is kept only
+    // while it mirrors an explicit LFM choice (it avoids a pre-boot flash); when the
+    // startup mode came from prefers-color-scheme (resolved in Program.cs) the copy is
+    // cleared, so the browser preference keeps winning until the user toggles.
 
     protected override void OnInitialized()
     {
@@ -33,6 +37,11 @@
             if (persist)
             {
                 await JS.InvokeVoidAsync("lfmSetStoredTheme", Lfm.App.Services.ThemeStorage.Serialize(mode));
+            }
+            else if (!Lfm.App.Services.ThemeStorage.TryParse(
+                await JS.InvokeAsync<string?>("lfmGetStoredTheme"), out _))
+            {
+                await FluentTheme.ClearStoredThemeSettingsAsync();
             }
         }
         catch (JSException)
