@@ -12,12 +12,12 @@
         <h2 id="@TitleId" class="confirm-dialog__title">@Title</h2>
         <p id="@BodyId" class="confirm-dialog__body">@Body</p>
         <div class="confirm-dialog__actions">
-            <FluentButton Appearance="Appearance.Accent"
+            <FluentButton Appearance="ButtonAppearance.Primary"
                           OnClick="@OnConfirm"
                           Disabled="@ConfirmDisabled">
                 @ConfirmText
             </FluentButton>
-            <FluentButton Appearance="Appearance.Outline"
+            <FluentButton Appearance="ButtonAppearance.Outline"
                           OnClick="@OnCancel"
                           Disabled="@ConfirmDisabled"
                           autofocus="true">
