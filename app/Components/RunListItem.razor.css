@@ -20,8 +20,8 @@
     padding-block: 10px;
     padding-inline: 14px;
     cursor: pointer;
-    color: var(--neutral-foreground-rest);
-    border-block-end: 1px solid var(--neutral-stroke-rest);
+    color: var(--colorNeutralForeground1);
+    border-block-end: 1px solid var(--colorNeutralStroke1);
     /* Kind = inline-start stripe (dungeon / raid), mirroring the class-color
        side accent on CharacterRow. Difficulty is already signalled by the
        DifficultyPill so it stays off the card surface. */
@@ -39,7 +39,7 @@
 }
 
 .run-list-item:focus-visible {
-    outline: 2px solid var(--accent-fill-rest);
+    outline: 2px solid var(--colorStrokeFocus2);
     outline-offset: -2px;
 }
 
@@ -72,15 +72,15 @@
 
 @media (hover: hover) and (pointer: fine) {
     .run-list-item:hover:not(.run-list-item--selected) {
-        background-color: var(--neutral-fill-hover);
+        background-color: var(--colorNeutralBackground3Hover);
     }
 }
 
 .run-list-item--selected {
-    background-color: var(--neutral-fill-secondary-rest);
+    background-color: var(--colorSubtleBackgroundSelected);
     border-inline-start-width: 5px;
     /* Ensure unknown-kind items still get a visible selection stripe. */
-    border-inline-start-color: var(--kind-accent, var(--accent-fill-rest));
+    border-inline-start-color: var(--kind-accent, var(--colorCompoundBrandStroke));
 }
 
 .run-list-item__header {
@@ -106,7 +106,7 @@
     align-items: center;
     gap: 8px;
     font-size: 0.85em;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
 }
 
 .run-list-item__date {
@@ -115,7 +115,7 @@
 }
 
 .run-list-item__badge {
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     font-size: 1.05em;
     line-height: 1;
     flex-shrink: 0;
@@ -148,7 +148,7 @@
     flex-wrap: wrap;
     font-size: 0.8em;
     font-variant-numeric: tabular-nums;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
 }
 
 .run-list-item__roleslot {
@@ -158,9 +158,9 @@
     padding-block: 2px;
     padding-inline: 6px 7px;
     border-radius: 999px;
-    background: var(--neutral-fill-rest);
-    border: 1px solid var(--neutral-stroke-rest);
-    color: var(--neutral-foreground-rest);
+    background: var(--colorNeutralBackground3);
+    border: 1px solid var(--colorNeutralStroke1);
+    color: var(--colorNeutralForeground1);
     line-height: 1;
 }
 
