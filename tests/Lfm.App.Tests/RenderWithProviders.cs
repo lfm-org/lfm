@@ -9,6 +9,8 @@ using Lfm.App.Auth;
 using Lfm.App.i18n;
 using Lfm.App.Runs;
 using Lfm.App.Services;
+using IThemeService = Lfm.App.Services.IThemeService;
+using ThemeService = Lfm.App.Services.ThemeService;
 using Lfm.Contracts.Characters;
 using Lfm.Contracts.Instances;
 using Lfm.Contracts.Me;
@@ -18,6 +20,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using Microsoft.FluentUI.AspNetCore.Components;
+using Xunit;
 
 namespace Lfm.App.Tests;
 
@@ -27,7 +30,7 @@ public abstract class ComponentTestBase : BunitContext
 
     protected ComponentTestBase()
     {
-        Services.AddFluentUIComponents();
+        Services.AddFluentUIComponents(FluentDefaults.Configure);
         Services.AddScoped<ToastHelper>();
         Services.AddScoped<UnsavedChangesGuard>();
         JSInterop.Mode = JSRuntimeMode.Loose;
@@ -81,29 +84,41 @@ public abstract class ComponentTestBase : BunitContext
     // Fluent UI renders its components as library-specific markup. Specs reach that
     // markup through these seams so a Fluent UI major upgrade changes one place.
 
-    /// <summary>Element rendered by <c>FluentProgressRing</c>.</summary>
-    protected const string FluentLoadingSelector = "fluent-progress-ring";
+    /// <summary>Element rendered by <c>FluentSpinner</c>.</summary>
+    protected const string FluentLoadingSelector = "fluent-spinner";
 
-    /// <summary>Element rendered by <c>FluentAnchor</c>.</summary>
-    protected const string FluentLinkSelector = "fluent-anchor";
+    /// <summary>Element rendered by <c>FluentLink</c>.</summary>
+    protected const string FluentLinkSelector = "fluent-link";
 
-    /// <summary>Element rendered by <c>FluentCard</c>.</summary>
-    protected const string FluentCardSelector = "fluent-card";
+    /// <summary>Root of <c>FluentCard</c>, which v5 renders as a plain div.</summary>
+    protected const string FluentCardSelector = ".fluent-card";
 
     /// <summary>Element rendered by <c>FluentSelect</c>.</summary>
-    protected const string FluentSelectSelector = "fluent-select";
+    protected const string FluentSelectSelector = "fluent-dropdown";
 
     /// <summary>
     /// True when the Fluent select element carries <paramref name="label"/> as its label.
+    /// v5 renders the label as a sibling <c>&lt;label for="{select id}"&gt;</c>
+    /// inside the wrapping <c>&lt;fluent-field&gt;</c>.
     /// </summary>
     protected static bool IsFluentSelectLabelled(IElement select, string label) =>
-        select.GetAttribute("label") == label ||
-        select.TextContent.Contains(label, StringComparison.Ordinal);
+        !string.IsNullOrEmpty(select.Id) &&
+        (select.Owner?.QuerySelectorAll($"label[for='{select.Id}']") ?? Enumerable.Empty<IElement>())
+            .Any(l => l.TextContent.Contains(label, StringComparison.Ordinal));
 
     /// <summary>
     /// Chooses the option whose value is <paramref name="value"/> on a Fluent select element.
+    /// v5 reports the choice through a custom <c>dropdownchange</c> event carrying the ids
+    /// of the selected <c>&lt;fluent-option&gt;</c> elements, not a native <c>change</c>.
     /// </summary>
-    protected static void SelectFluentOption(IElement select, string value) => select.Change(value);
+    protected static void SelectFluentOption(IElement select, string value)
+    {
+        var option = select.QuerySelectorAll("fluent-option")
+            .Single(o => o.GetAttribute("value") == value);
+        Assert.False(string.IsNullOrEmpty(option.Id));
+
+        select.TriggerEvent("ondropdownchange", new DropdownEventArgs { SelectedOptions = option.Id });
+    }
 }
 
 internal sealed class DefaultMeClient : IMeClient
