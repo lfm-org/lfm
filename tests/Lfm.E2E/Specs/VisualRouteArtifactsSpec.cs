@@ -200,21 +200,24 @@ public class VisualRouteArtifactsSpec(VisualArtifactsFixture fixture, ITestOutpu
             });
         });
 
-        await page.RouteAsync("https://render.worldofwarcraft.com/**", async route =>
-        {
-            await route.FulfillAsync(new()
-            {
-                Status = 200,
-                ContentType = "image/svg+xml",
-                Body = """
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                      <rect width="24" height="24" rx="12" fill="#5bc0eb"/>
-                      <path d="M8 16h8M8 12h8M8 8h8" stroke="#111" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                    """,
-            });
-        });
+        // Blizzard images load either directly or through the API media cache,
+        // which would otherwise try to fetch the seeded (unreachable) render URL.
+        await page.RouteAsync("https://render.worldofwarcraft.com/**", FulfillPlaceholderImageAsync);
+        await page.RouteAsync("**/api/v1/wow/media/cache**", FulfillPlaceholderImageAsync);
     }
+
+    private static Task FulfillPlaceholderImageAsync(IRoute route) =>
+        route.FulfillAsync(new()
+        {
+            Status = 200,
+            ContentType = "image/svg+xml",
+            Body = """
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <rect width="24" height="24" rx="12" fill="#5bc0eb"/>
+                  <path d="M8 16h8M8 12h8M8 8h8" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                """,
+        });
 
     private static VisualRouteArtifactEntry ToEntry(
         VisualMatrixEntry item,
