@@ -13,37 +13,37 @@
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="24">
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="4">
-        <FluentLabel Typo="Typography.H1">@Loc["privacy.title"]</FluentLabel>
+        <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.title"]</FluentText>
         <FluentLabel>@Loc["privacy.lastUpdated"]</FluentLabel>
     </FluentStack>
 
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-        <FluentLabel Typo="Typography.H4">@Loc["privacy.controller.heading"]</FluentLabel>
+        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.controller.heading"]</FluentText>
         <FluentLabel>@Loc["privacy.controller.body"]</FluentLabel>
     </FluentStack>
 
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-        <FluentLabel Typo="Typography.H4">@Loc["privacy.data.heading"]</FluentLabel>
+        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.data.heading"]</FluentText>
         <FluentLabel>@Loc["privacy.data.body"]</FluentLabel>
     </FluentStack>
 
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-        <FluentLabel Typo="Typography.H4">@Loc["privacy.cookies.heading"]</FluentLabel>
+        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.cookies.heading"]</FluentText>
         <FluentLabel>@Loc["privacy.cookies.body"]</FluentLabel>
     </FluentStack>
 
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-        <FluentLabel Typo="Typography.H4">@Loc["privacy.thirdParty.heading"]</FluentLabel>
+        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.thirdParty.heading"]</FluentText>
         <FluentLabel>@Loc["privacy.thirdParty.body"]</FluentLabel>
     </FluentStack>
 
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-        <FluentLabel Typo="Typography.H4">@Loc["privacy.retention.heading"]</FluentLabel>
+        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.retention.heading"]</FluentText>
         <FluentLabel>@Loc["privacy.retention.body"]</FluentLabel>
     </FluentStack>
 
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-        <FluentLabel Typo="Typography.H4">@Loc["privacy.rights.heading"]</FluentLabel>
+        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.rights.heading"]</FluentText>
         <FluentLabel>@Loc["privacy.rights.body"]</FluentLabel>
     </FluentStack>
 
@@ -51,12 +51,12 @@
        until the user explicitly clicks. A crawler walking the rendered page —
        even one that executes Blazor's OnInitialized — never sees the address. *@
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-        <FluentLabel Typo="Typography.H4">@Loc["privacy.contact.heading"]</FluentLabel>
+        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["privacy.contact.heading"]</FluentText>
         <FluentLabel>@Loc["privacy.contact.body"]</FluentLabel>
         @switch (_state)
         {
             case RevealState.Idle:
-                <FluentButton Appearance="Appearance.Accent" @onclick="RevealAsync">
+                <FluentButton Appearance="ButtonAppearance.Primary" @onclick="RevealAsync">
                     @Loc["privacy.contact.reveal"]
                 </FluentButton>
                 break;
