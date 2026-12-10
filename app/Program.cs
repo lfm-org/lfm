@@ -12,6 +12,8 @@ using Lfm.App.Auth;
 using Lfm.App.i18n;
 using Lfm.App.Runs;
 using Lfm.App.Services;
+using IThemeService = Lfm.App.Services.IThemeService;
+using ThemeService = Lfm.App.Services.ThemeService;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
@@ -19,7 +21,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 builder.Logging.AddConfiguration(builder.Configuration.GetSection("Logging"));
 
-builder.Services.AddFluentUIComponents();
+builder.Services.AddFluentUIComponents(FluentDefaults.Configure);
 builder.Services.AddSingleton<IDataCache, InMemoryDataCache>();
 builder.Services.AddSingleton<IThemeService, ThemeService>();
 builder.Services.AddScoped<ToastHelper>();
@@ -108,8 +110,8 @@ try
         var preferred = await js.InvokeAsync<string>("lfmGetPrefersColorScheme");
         var themeService = host.Services.GetRequiredService<IThemeService>();
         themeService.SetMode(preferred == "light"
-            ? Microsoft.FluentUI.AspNetCore.Components.DesignThemeModes.Light
-            : Microsoft.FluentUI.AspNetCore.Components.DesignThemeModes.Dark);
+            ? ThemeMode.Light
+            : ThemeMode.Dark);
     }
 }
 catch
