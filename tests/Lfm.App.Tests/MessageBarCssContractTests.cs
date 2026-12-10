@@ -15,7 +15,7 @@ public class MessageBarCssContractTests
     {
         Assert.True(File.Exists(AppCssPath));
 
-        var rule = ExtractRule(File.ReadAllText(AppCssPath), ".fluent-messagebar");
+        var rule = ExtractRule(File.ReadAllText(AppCssPath), "fluent-message-bar");
 
         Assert.Contains("box-sizing: border-box;", rule);
         Assert.Contains("inline-size: 100%;", rule);
