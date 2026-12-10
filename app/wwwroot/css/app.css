@@ -1,7 +1,18 @@
-html, body {
+/* Fluent UI v5 adopts css/default-fuib.css after document styles. Its `body`
+   rule pins the page to one viewport (height:100dvh; overflow:hidden) and paints
+   colorNeutralBackground1; `html > body` outranks it so the document scrolls and
+   the canvas sits one step behind cards (colorNeutralBackground1). */
+html,
+html > body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    background-color: var(--neutral-layer-1);
-    color: var(--neutral-foreground-rest);
+    background-color: var(--colorNeutralBackground2);
+    color: var(--colorNeutralForeground1);
+}
+
+html > body {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
 }
 
 :root {
@@ -19,31 +30,31 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--neutral-layer-1);
+    background: var(--colorNeutralBackground2);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--neutral-stroke-rest);
+    background: var(--colorNeutralStroke1);
     border-radius: 5px;
 }
 
 @media (hover: hover) and (pointer: fine) {
     ::-webkit-scrollbar-thumb:hover {
-        background: var(--neutral-foreground-hint-rest);
+        background: var(--colorNeutralForeground3);
     }
 }
 
 /* Text selection theming */
 ::selection {
-    background: var(--accent-fill-rest);
-    color: var(--foreground-on-accent-rest);
+    background: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
 }
 
 a, .btn-link {
-    color: var(--accent-fill-rest);
+    color: var(--colorBrandForegroundLink);
 }
 
-.fluent-messagebar {
+fluent-message-bar {
     /* Fluent UI sets width:100% plus inline padding; keep that padding inside the parent. */
     box-sizing: border-box;
     inline-size: 100%;
@@ -51,8 +62,8 @@ a, .btn-link {
 }
 
 #blazor-error-ui {
-    background: var(--neutral-layer-3);
-    color: var(--neutral-foreground-rest);
+    background: var(--colorNeutralBackground3);
+    color: var(--colorNeutralForeground1);
     bottom: 0;
     box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
     box-sizing: border-box;
@@ -104,14 +115,14 @@ a, .btn-link {
 
     .loading-progress circle {
         fill: none;
-        stroke: var(--neutral-stroke-rest, #e0e0e0);
+        stroke: var(--colorNeutralStroke1, #e0e0e0);
         stroke-width: 0.6rem;
         transform-origin: 50% 50%;
         transform: rotate(-90deg);
     }
 
         .loading-progress circle:last-child {
-            stroke: var(--accent-fill-rest, #1b6ec2);
+            stroke: var(--colorCompoundBrandStroke, #1b6ec2);
             stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
         }
 
@@ -137,8 +148,8 @@ a, .btn-link {
     position: absolute;
     top: -40px;
     left: 0;
-    background: var(--neutral-layer-4);
-    color: var(--neutral-foreground-rest);
+    background: var(--colorNeutralBackground4);
+    color: var(--colorNeutralForeground1);
     padding: 8px 16px;
     z-index: 100;
     text-decoration: none;
@@ -158,20 +169,22 @@ a, .btn-link {
     align-items: center;
 }
 
-fluent-anchor.nav-link::part(control) {
+fluent-link.nav-link {
+    display: inline-flex;
+    align-items: center;
     min-block-size: 32px;
     padding-block: 4px;
     padding-inline: 10px;
-    border-radius: calc(var(--control-corner-radius) * 1px);
-    color: var(--neutral-foreground-hint-rest);
+    border-radius: var(--borderRadiusMedium);
+    color: var(--colorNeutralForeground3);
     background: transparent;
     text-decoration: none;
 }
 
-fluent-anchor.nav-link.nav-link--active::part(control) {
-    color: var(--neutral-foreground-rest);
-    background: var(--neutral-fill-secondary-rest);
-    box-shadow: inset 0 -2px 0 var(--accent-fill-rest);
+fluent-link.nav-link.nav-link--active {
+    color: var(--colorNeutralForeground1);
+    background: var(--colorSubtleBackgroundSelected);
+    box-shadow: inset 0 -2px 0 var(--colorCompoundBrandStroke);
 }
 
 .mobile-nav-toggle {
@@ -192,7 +205,7 @@ fluent-anchor.nav-link.nav-link--active::part(control) {
     gap: 8px 16px;
     align-items: center;
     justify-content: center;
-    border-top: 1px solid var(--neutral-stroke-rest);
+    border-top: 1px solid var(--colorNeutralStroke1);
     padding-block: 8px;
     padding-inline: 16px;
 }
@@ -203,14 +216,14 @@ fluent-anchor.nav-link.nav-link--active::part(control) {
     justify-content: center;
 }
 
-fluent-button.footer-language__button::part(control) {
+fluent-button.footer-language__button {
     min-block-size: 30px;
     padding-inline: 8px;
 }
 
-fluent-button.footer-language--active::part(control) {
-    color: var(--foreground-on-accent-rest);
-    background: var(--accent-fill-rest);
+fluent-button.footer-language--active {
+    color: var(--colorNeutralForegroundOnBrand);
+    background: var(--colorBrandBackground);
 }
 
 @media (min-width: 48em) {
@@ -232,8 +245,8 @@ fluent-button.footer-language--active::part(control) {
     font-weight: 500;
     padding: 2px 10px;
     border-radius: 999px;
-    border: 1px solid var(--neutral-stroke-rest);
-    color: var(--neutral-foreground-hint-rest);
+    border: 1px solid var(--colorNeutralStroke1);
+    color: var(--colorNeutralForeground3);
     background: transparent;
     white-space: nowrap;
 }
@@ -263,13 +276,13 @@ fluent-button.footer-language--active::part(control) {
 }
 
 .difficulty-pill--normal {
-    color: var(--neutral-foreground-hint-rest);
-    border-color: var(--neutral-stroke-rest);
+    color: var(--colorNeutralForeground3);
+    border-color: var(--colorNeutralStroke1);
 }
 
 .difficulty-pill--lfr {
-    color: var(--neutral-foreground-hint-rest);
-    border-color: var(--neutral-stroke-rest);
+    color: var(--colorNeutralForeground3);
+    border-color: var(--colorNeutralStroke1);
 }
 
 .status-chip {
@@ -278,10 +291,10 @@ fluent-button.footer-language--active::part(control) {
     min-block-size: 28px;
     padding-block: 2px;
     padding-inline: 10px;
-    border: 1px solid var(--neutral-stroke-rest);
+    border: 1px solid var(--colorNeutralStroke1);
     border-radius: 999px;
-    color: var(--neutral-foreground-hint-rest);
-    background: var(--neutral-fill-rest);
+    color: var(--colorNeutralForeground3);
+    background: var(--colorNeutralBackground3);
     font-size: 0.92em;
     line-height: 1.2;
     white-space: nowrap;
@@ -294,7 +307,7 @@ fluent-button.footer-language--active::part(control) {
 .run-form-section {
     display: grid;
     gap: 10px;
-    border-block-start: 1px solid var(--neutral-stroke-rest);
+    border-block-start: 1px solid var(--colorNeutralStroke1);
     padding-block-start: 14px;
 }
 
@@ -305,7 +318,7 @@ fluent-button.footer-language--active::part(control) {
 
 .run-form-section__title {
     margin: 0;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.3;
@@ -368,9 +381,9 @@ fluent-button.footer-language--active::part(control) {
     column-gap: 12px;
     row-gap: 4px;
     padding: 10px 12px 10px 9px;
-    background: var(--neutral-fill-rest);
-    border-radius: calc(var(--control-corner-radius) * 1px);
-    border-inline-start: 3px solid var(--class-color, var(--neutral-stroke-rest));
+    background: var(--colorNeutralBackground3);
+    border-radius: var(--borderRadiusMedium);
+    border-inline-start: 3px solid var(--class-color, var(--colorNeutralStroke1));
     min-height: 44px;
 }
 
@@ -442,8 +455,8 @@ fluent-button.footer-language--active::part(control) {
 }
 
 .attendance-pill--unknown {
-    background: var(--neutral-stroke-rest);
-    color: var(--neutral-foreground-rest);
+    background: var(--colorNeutralStroke1);
+    color: var(--colorNeutralForeground1);
 }
 
 /* Character card — rendered as <button> for keyboard activation.
@@ -456,7 +469,7 @@ fluent-button.footer-language--active::part(control) {
 }
 
 .character-card:focus-visible {
-    outline: 2px solid var(--accent-fill-rest);
+    outline: 2px solid var(--colorStrokeFocus2);
     outline-offset: 2px;
     border-radius: 4px;
 }
@@ -470,22 +483,22 @@ fluent-button.footer-language--active::part(control) {
 
 .field__label {
     font-size: 0.875rem;
-    color: var(--neutral-foreground-rest);
+    color: var(--colorNeutralForeground1);
 }
 
 .field__input {
     padding-block: 6px;
     padding-inline: 10px;
-    border: calc(var(--stroke-width) * 1px) solid var(--neutral-stroke-rest);
-    border-radius: calc(var(--layer-corner-radius) * 1px);
-    background: var(--neutral-fill-input-rest);
-    color: var(--neutral-foreground-rest);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusLarge);
+    background: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
     color-scheme: light dark;
     font-size: 0.875rem;
 }
 
 .field__input:focus-visible {
-    outline: 2px solid var(--accent-fill-rest);
+    outline: 2px solid var(--colorStrokeFocus2);
     outline-offset: 1px;
 }
 
@@ -507,7 +520,7 @@ fluent-button.footer-language--active::part(control) {
     align-items: center;
     justify-content: center;
     font-weight: 600;
-    background: var(--neutral-fill-rest);
+    background: var(--colorNeutralBackground3);
 }
 
 /* Guild crest — fixed dimensions for cached Blizzard media. */
@@ -535,10 +548,10 @@ fluent-button.footer-language--active::part(control) {
 .confirm-dialog {
     max-inline-size: min(100%, 480px);
     padding: 24px;
-    border: 1px solid var(--neutral-stroke-rest);
-    border-radius: var(--control-corner-radius, 4px);
-    background: var(--neutral-layer-1, Canvas);
-    color: var(--neutral-foreground-rest, CanvasText);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusMedium, 4px);
+    background: var(--colorNeutralBackground1, Canvas);
+    color: var(--colorNeutralForeground1, CanvasText);
     box-shadow: 0 8px 32px rgb(0 0 0 / 0.25);
 }
 
