@@ -387,10 +387,12 @@ public static class LayoutIntegrityHelper
 
           function isNativeTextControl(el) {
             const tag = el.tagName.toLowerCase();
-            // Fluent v5 hosts (e.g. fluent-dropdown) slot an unpadded native
-            // control into their light DOM; the host owns the padding and is
-            // still audited for overlap and collapsed content.
-            if (el.slot && el.parentElement && el.parentElement.localName.startsWith('fluent-')) {
+            // Fluent v5 fluent-dropdown inserts an unpadded native button (or
+            // input for comboboxes) into its light DOM as slot="control"; the
+            // host owns the padding and is still audited for overlap and
+            // collapsed content. Other slotted controls keep the padding check.
+            if (el.slot === 'control' && el.parentElement &&
+                el.parentElement.localName === 'fluent-dropdown') {
               return false;
             }
             return tag === 'button' ||

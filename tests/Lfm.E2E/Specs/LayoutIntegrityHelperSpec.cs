@@ -144,6 +144,40 @@ public sealed class LayoutIntegrityHelperSpec(ITestOutputHelper output) : IAsync
     }
 
     [Fact]
+    public async Task AssertNoOverlapsAsync_AllowsUnpaddedDropdownControlSlot()
+    {
+        await Page.SetContentAsync(
+            """
+            <main>
+              <fluent-dropdown>
+                <button id="control" slot="control" style="padding:0;border:0;background:white">Pick</button>
+              </fluent-dropdown>
+            </main>
+            """);
+
+        await LayoutIntegrityHelper.AssertNoOverlapsAsync(Page, output, "synthetic dropdown control");
+    }
+
+    [Fact]
+    public async Task AssertNoOverlapsAsync_Fails_WhenOtherFluentHostSlotsUnpaddedControl()
+    {
+        await Page.SetContentAsync(
+            """
+            <main>
+              <fluent-card>
+                <button id="slotted" slot="action" style="padding:0;border:1px solid black;background:white">Tight</button>
+              </fluent-card>
+            </main>
+            """);
+
+        var ex = await Assert.ThrowsAsync<XunitException>(
+            () => LayoutIntegrityHelper.AssertNoOverlapsAsync(Page, output, "synthetic slotted control"));
+
+        Assert.Contains("insufficient padding", ex.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("#slotted", ex.Message);
+    }
+
+    [Fact]
     public async Task AssertNoOverlapsAsync_Fails_WhenPaddingConsumesVisibleBox()
     {
         await Page.SetContentAsync(
