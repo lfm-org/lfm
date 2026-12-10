@@ -100,6 +100,16 @@ public class NavigationSpec(NavigationFixture fixture, ITestOutputHelper output)
 
             await authPage.GotoAsync($"{fixture.Stack.AppBaseUrl}/runs", new() { WaitUntil = WaitUntilState.NetworkIdle });
             await Assertions.Expect(navBar.RunsLink).ToHaveAttributeAsync("aria-current", "page", new() { Timeout = 10000 });
+            // Desktop viewport (1280px): the mobile hamburger stays hidden.
+            await Assertions.Expect(navBar.MobileNavToggle).ToHaveCountAsync(1);
+            await Assertions.Expect(navBar.MobileNavToggle).ToBeHiddenAsync();
+
+            // Footer language toggles size to their label, not Fluent's 96px button minimum.
+            var languageButton = authPage.Locator("fluent-button.footer-language__button").First;
+            await Assertions.Expect(languageButton).ToBeVisibleAsync();
+            var languageBox = await languageButton.BoundingBoxAsync();
+            Assert.NotNull(languageBox);
+            Assert.True(languageBox.Width < 64, $"footer language button is {languageBox.Width}px wide");
 
             await authPage.GotoAsync($"{fixture.Stack.AppBaseUrl}/guild", new() { WaitUntil = WaitUntilState.NetworkIdle });
             await Assertions.Expect(navBar.GuildLink).ToHaveAttributeAsync("aria-current", "page", new() { Timeout = 10000 });
