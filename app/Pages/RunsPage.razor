@@ -24,19 +24,19 @@
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="12" Wrap="true" Style="align-items:center">
-        <FluentLabel Typo="Typography.H1" Style="flex:1">@Loc["runs.title"]</FluentLabel>
-        <FluentButton Appearance="Appearance.Accent" OnClick="@(() => Nav.NavigateTo("/runs/new"))">
+        <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true" Style="flex:1">@Loc["runs.title"]</FluentText>
+        <FluentButton Appearance="ButtonAppearance.Primary" OnClick="@(() => Nav.NavigateTo("/runs/new"))">
             @Loc["runs.create"]
         </FluentButton>
         <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Style="align-items:center">
-            <FluentButton Appearance="Appearance.Outline" OnClick="@RefreshRuns" Disabled="@_refreshing">
+            <FluentButton Appearance="ButtonAppearance.Outline" OnClick="@RefreshRuns" Disabled="@_refreshing">
                 @Loc["common.refresh"]
             </FluentButton>
             @if (_refreshing && state is LoadingState<IReadOnlyList<RunSummaryDto>>.Success)
             {
                 <span class="runs-inline-spinner" role="status"
                       aria-label="@Loc["runs.refreshing"]" title="@Loc["runs.refreshing"]">
-                    <FluentProgressRing Style="width:20px;height:20px" />
+                    <FluentSpinner Size="SpinnerSize.Tiny" />
                 </span>
             }
         </FluentStack>
@@ -44,7 +44,7 @@
 
     @if (!string.IsNullOrWhiteSpace(_refreshError))
     {
-        <FluentMessageBar Class="runs-refresh-error" Intent="MessageIntent.Error">
+        <FluentMessageBar Class="runs-refresh-error" Intent="MessageBarIntent.Error">
             @_refreshError
         </FluentMessageBar>
     }
@@ -54,7 +54,7 @@
         case LoadingState<IReadOnlyList<RunSummaryDto>>.Idle:
         case LoadingState<IReadOnlyList<RunSummaryDto>>.Loading:
             <div class="runs-loading" role="status" aria-live="polite" aria-label="@Loc["common.loading"]">
-                <FluentProgressRing />
+                <FluentSpinner />
                 <div class="runs-skeleton" aria-hidden="true">
                     @for (var i = 0; i < 5; i++)
                     {
@@ -65,7 +65,7 @@
             break;
 
         case LoadingState<IReadOnlyList<RunSummaryDto>>.Failure f:
-            <FluentMessageBar Intent="MessageIntent.Error">@f.Message</FluentMessageBar>
+            <FluentMessageBar Intent="MessageBarIntent.Error">@f.Message</FluentMessageBar>
             break;
 
         case LoadingState<IReadOnlyList<RunSummaryDto>>.Success s:
@@ -78,9 +78,9 @@
                     }
                     @if (s.Value.Count == 0)
                     {
-                        <FluentMessageBar Intent="MessageIntent.Info">
+                        <FluentMessageBar Intent="MessageBarIntent.Info">
                             @Loc["runs.empty"]
-                            <FluentAnchor Href="/runs/new">@Loc["runs.emptyCta"]</FluentAnchor>
+                            <FluentLink Href="/runs/new">@Loc["runs.emptyCta"]</FluentLink>
                         </FluentMessageBar>
                     }
                     else
@@ -125,13 +125,13 @@
                     }
                     @if (!string.IsNullOrWhiteSpace(_loadMoreError))
                     {
-                        <FluentMessageBar Class="runs-load-more-error" Intent="MessageIntent.Error">
+                        <FluentMessageBar Class="runs-load-more-error" Intent="MessageBarIntent.Error">
                             @_loadMoreError
                         </FluentMessageBar>
                     }
                     @if (!string.IsNullOrEmpty(_continuationToken))
                     {
-                        <FluentButton Appearance="Appearance.Outline"
+                        <FluentButton Appearance="ButtonAppearance.Outline"
                                       Class="runs-load-more"
                                       OnClick="@LoadMoreRuns"
                                       Disabled="@_loadingMore">
@@ -146,7 +146,7 @@
                     @if (_runDetailLoading)
                     {
                         <div class="runs-detail-loading" role="status" aria-live="polite" aria-label="@Loc["common.loading"]">
-                            <FluentProgressRing />
+                            <FluentSpinner />
                         </div>
                     }
                     else if (!string.IsNullOrWhiteSpace(_runDetailError))
@@ -154,7 +154,7 @@
                         <div class="runs-detail-error-card">
                             <h2 class="runs-detail-empty-title">@Loc["runs.detailUnavailable.title"]</h2>
                             <p>@_runDetailError</p>
-                            <FluentButton Appearance="Appearance.Outline" OnClick="@CollapseRunDetails">
+                            <FluentButton Appearance="ButtonAppearance.Outline" OnClick="@CollapseRunDetails">
                                 @Loc["common.back"]
                             </FluentButton>
                         </div>
@@ -188,7 +188,7 @@
                                                         <p class="run-detail-description">@selectedRun.Description</p>
                                                     }
                                                 </div>
-                                                <FluentButton Appearance="Appearance.Outline"
+                                                <FluentButton Appearance="ButtonAppearance.Outline"
                                                               OnClick="@(() => Nav.NavigateTo($"/runs/{Uri.EscapeDataString(selectedRun.Id)}/edit"))"
                                                               Disabled="@IsSignupClosed(selectedRun.SignupCloseTime)">
                                                     @Loc["runs.edit"]

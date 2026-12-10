@@ -8,31 +8,31 @@
 <PageTitle>@Loc["instances.title"]</PageTitle>
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
-  <FluentLabel Typo="Typography.H1">@Loc["instances.title"]</FluentLabel>
+  <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true">@Loc["instances.title"]</FluentText>
 
   @switch (state)
   {
     case LoadingState<IReadOnlyList<InstanceDto>>.Idle:
     case LoadingState<IReadOnlyList<InstanceDto>>.Loading:
-      <FluentProgressRing />
+      <FluentSpinner />
       break;
     case LoadingState<IReadOnlyList<InstanceDto>>.Failure f:
-      <FluentMessageBar Intent="MessageIntent.Error">@f.Message</FluentMessageBar>
+      <FluentMessageBar Intent="MessageBarIntent.Error">@f.Message</FluentMessageBar>
       break;
     case LoadingState<IReadOnlyList<InstanceDto>>.Success s:
       <FluentCard Class="instances-summary">
         <FluentStack Orientation="Orientation.Vertical" VerticalGap="6">
-          <FluentLabel Typo="Typography.H4">@InstanceCountText(s.Value.Count)</FluentLabel>
+          <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@InstanceCountText(s.Value.Count)</FluentText>
           <FluentLabel>@Loc["instances.summary.body"]</FluentLabel>
         </FluentStack>
       </FluentCard>
 
       <FluentCard Class="instances-table-surface">
         <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-          <FluentLabel Typo="Typography.H4">@Loc["instances.table.title"]</FluentLabel>
+          <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["instances.table.title"]</FluentText>
           @if (s.Value.Count == 0)
           {
-            <FluentMessageBar Intent="MessageIntent.Info">@Loc["instances.empty"]</FluentMessageBar>
+            <FluentMessageBar Intent="MessageBarIntent.Info">@Loc["instances.empty"]</FluentMessageBar>
           }
           else
           {
