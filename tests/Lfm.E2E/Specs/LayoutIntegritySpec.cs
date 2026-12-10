@@ -55,9 +55,7 @@ public sealed class LayoutIntegritySpec(LayoutIntegrityFixture fixture, ITestOut
         {
             await ScanPublicRouteAsync(viewport, "/", async page =>
             {
-                await Assertions.Expect(page.GetByRole(
-                    AriaRole.Button,
-                    new() { Name = "Sign in with Battle.net" }))
+                await Assertions.Expect(page.FluentButton("Sign in with Battle.net"))
                     .ToBeVisibleAsync(new() { Timeout = 15000 });
             });
 
