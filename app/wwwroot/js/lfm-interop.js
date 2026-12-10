@@ -29,6 +29,14 @@ window.lfmGetStoredTheme = function () {
     }
 };
 
+window.lfmSetStoredTheme = function (value) {
+    try {
+        window.localStorage.setItem('lfm-theme', value);
+    } catch {
+        // localStorage blocked: the choice lasts for this page only.
+    }
+};
+
 window.lfmRegisterAuthResumeProbe = function (id, dotNetRef) {
     window.__lfmAuthResumeProbes = window.__lfmAuthResumeProbes || new Map();
     window.lfmUnregisterAuthResumeProbe(id);
