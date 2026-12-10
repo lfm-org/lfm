@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 LFM contributors
 
+using Lfm.E2E.Pages;
 using Microsoft.Playwright;
 
 namespace Lfm.E2E.Helpers;
@@ -62,7 +63,7 @@ public static class AuthHelper
         await page.GotoAsync(loginUrl, new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         // Drives the real login/callback path; shortcut auth remains in AuthenticatePageAsync.
-        var signInButton = page.GetByRole(AriaRole.Button, new() { Name = "Sign in with Battle.net" });
+        var signInButton = page.FluentButton("Sign in with Battle.net");
         await Assertions.Expect(signInButton).ToBeVisibleAsync(new() { Timeout = 30000 });
 
         if (beforeSignInClick is not null)
