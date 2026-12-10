@@ -2089,6 +2089,23 @@ public class RunsPagesTests : ComponentTestBase
     }
 
     [Fact]
+    public void CreateRunPage_Instance_Select_Shows_Select_Instance_Placeholder()
+    {
+        WireCreateRunServices();
+
+        var cut = Render<CreateRunPage>();
+
+        cut.WaitForAssertion(() =>
+            Assert.Contains(Loc("createRun.title"), cut.Markup));
+        cut.FindAll("[role='radio']")
+            .Single(b => b.TextContent.Trim() == Loc("createRun.activity.raid"))
+            .Click();
+
+        cut.WaitForAssertion(() =>
+            Assert.Equal(Loc("createRun.selectInstance"), cut.Find("#instance-select").GetAttribute("placeholder")));
+    }
+
+    [Fact]
     public void CreateRunPage_Keeps_Instance_Options_When_CurrentSeason_Id_Has_No_Matches()
     {
         WireCreateRunServices(
@@ -2453,6 +2470,23 @@ public class RunsPagesTests : ComponentTestBase
 
         cut.WaitForAssertion(() =>
             Assert.Contains(Loc("editRun.saveChanges"), cut.Markup));
+    }
+
+    // v5 FluentSelect renders blank when the bound value matches no option (for
+    // example a locked instance outside the filtered list); the placeholder keeps
+    // the v4 "— Select instance —" prompt visible.
+    [Fact]
+    public void EditRunPage_Instance_Select_Shows_Select_Instance_Placeholder()
+    {
+        var runsClient = new Mock<IRunsClient>();
+        runsClient.Setup(c => c.GetWithEtagAsync("run-1", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new RunDetailWithEtag(MakeDetail(), "\"etag-v1\""));
+        WireEditRunServices(runsClient);
+
+        var cut = Render<EditRunPage>(p => p.Add(x => x.RunId, "run-1"));
+
+        cut.WaitForAssertion(() =>
+            Assert.Equal(Loc("createRun.selectInstance"), cut.Find("#instance-select").GetAttribute("placeholder")));
     }
 
     [Fact]
