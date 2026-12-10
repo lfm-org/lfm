@@ -36,10 +36,10 @@
        provides; we keep the native button shell and just reset the
        OS-default border/background. */
     appearance: none;
-    background-color: var(--neutral-fill-rest);
-    color: var(--neutral-foreground-rest);
-    border-block: 1px solid var(--neutral-stroke-rest);
-    border-inline-start: 1px solid var(--neutral-stroke-rest);
+    background-color: var(--colorNeutralBackground3);
+    color: var(--colorNeutralForeground1);
+    border-block: 1px solid var(--colorNeutralStroke1);
+    border-inline-start: 1px solid var(--colorNeutralStroke1);
     border-inline-end: 0;
     padding-inline: 1rem;
     padding-block: 0.5rem;
@@ -64,19 +64,19 @@
 .toggle-group__option:last-of-type {
     border-start-end-radius: 6px;
     border-end-end-radius: 6px;
-    border-inline-end: 1px solid var(--neutral-stroke-rest);
+    border-inline-end: 1px solid var(--colorNeutralStroke1);
 }
 
 /* Hover, only on devices that actually hover — avoids the sticky-hover
    effect on touch devices (reference §3.6). */
 @media (hover: hover) and (pointer: fine) {
     .toggle-group__option:not([data-selected="true"]):not(:disabled):hover {
-        background-color: var(--neutral-fill-hover);
+        background-color: var(--colorNeutralBackground3Hover);
     }
 }
 
 .toggle-group__option:focus-visible {
-    outline: 2px solid var(--accent-fill-rest);
+    outline: 2px solid var(--colorStrokeFocus2);
     outline-offset: -2px;
     /* Raise focus ring above the adjacent button's shared border. */
     z-index: 1;
@@ -84,18 +84,18 @@
 }
 
 .toggle-group__option[data-selected="true"] {
-    background-color: var(--toggle-group-selected-fill, var(--accent-fill-rest));
-    /* --foreground-on-accent-rest is the FluentUI token for text placed ON
-       TOP OF accent fill (contrast-paired with --accent-fill-rest).
-       --accent-foreground-rest is a different token — accent color used AS
-       text (link emphasis, icon tint) — pairing it with --accent-fill-rest
-       produces accent-on-accent with no contrast. See
+    background-color: var(--toggle-group-selected-fill, var(--colorBrandBackground));
+    /* --colorNeutralForegroundOnBrand is the Fluent 2 token for text placed ON
+       TOP OF brand fill (contrast-paired with --colorBrandBackground).
+       --colorBrandForeground1 is a different token — brand color used AS
+       text (link emphasis, icon tint) — pairing it with --colorBrandBackground
+       produces brand-on-brand with no contrast. See
        docs/frontend-style-guide.md §Tokens. */
-    color: var(--toggle-group-selected-foreground, var(--foreground-on-accent-rest, #fff));
+    color: var(--toggle-group-selected-foreground, var(--colorNeutralForegroundOnBrand, #fff));
     /* Match the selected border to the fill so the boundary with adjacent
        unselected buttons reads as a single coherent shape rather than a
        stripe. Keep the same width to avoid layout shift. */
-    border-color: var(--toggle-group-selected-fill, var(--accent-fill-rest));
+    border-color: var(--toggle-group-selected-fill, var(--colorBrandBackground));
 }
 
 .toggle-group__option:disabled {
