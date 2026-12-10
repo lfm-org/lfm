@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2026 LFM contributors
 
 using Lfm.App.Services;
+using Bunit;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.FluentUI.AspNetCore.Components;
@@ -70,5 +71,28 @@ public class ToastHelperTests
             lock (entries)
                 entries.Add(new LogEntry(category, logLevel, exception));
         }
+    }
+}
+
+public class ToastHelperRenderingTests : ComponentTestBase
+{
+    // ToastHelper passes the text as the v5 toast title, as v4's
+    // ShowSuccess/ShowError(title) did. The title labels the toast for
+    // assistive tech; a body-only toast would have no accessible name.
+    [Fact]
+    public void Toast_Text_Is_The_Title_That_Labels_The_Toast()
+    {
+        var cut = Render<FluentToastProvider>();
+
+        Services.GetRequiredService<ToastHelper>().ShowError("Could not save.");
+
+        cut.WaitForAssertion(() =>
+        {
+            var toast = cut.Find("fluent-toast-b");
+            var title = cut.Find("fluent-toast-b [slot='title']");
+            Assert.Equal("Could not save.", title.TextContent.Trim());
+            Assert.Equal(title.Id, toast.GetAttribute("aria-labelledby"));
+            Assert.Empty(cut.FindAll("fluent-toast-b [id$='-body']"));
+        });
     }
 }
