@@ -1,43 +1,28 @@
-@implements IDisposable
-@using Lfm.App.Services
-@inject IThemeService ThemeService
-
-<FluentDesignTheme Mode="@_mode"
-                   ModeChanged="@OnModeChanged"
-                   StorageName="lfm-theme">
-    <CascadingAuthenticationState>
-        <AuthSessionMonitor />
-        <Router AppAssembly="@typeof(App).Assembly" NotFoundPage="typeof(Pages.NotFound)">
-            <Found Context="routeData">
-                @if (RequiresGuildSetupGate(routeData))
-                {
-                    <GuildSetupGate>
-                        @RenderAuthorizedRoute(routeData)
-                    </GuildSetupGate>
-                }
-                else
-                {
+<CascadingAuthenticationState>
+    <AuthSessionMonitor />
+    <Router AppAssembly="@typeof(App).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+        <Found Context="routeData">
+            @if (RequiresGuildSetupGate(routeData))
+            {
+                <GuildSetupGate>
                     @RenderAuthorizedRoute(routeData)
-                }
-            </Found>
-        </Router>
-    </CascadingAuthenticationState>
-</FluentDesignTheme>
+                </GuildSetupGate>
+            }
+            else
+            {
+                @RenderAuthorizedRoute(routeData)
+            }
+        </Found>
+    </Router>
+</CascadingAuthenticationState>
 
 @code {
-    private DesignThemeModes _mode = DesignThemeModes.Dark;
-
     private static readonly HashSet<Type> GuildSetupGatedPages =
     [
         typeof(Pages.RunsPage),
         typeof(Pages.CreateRunPage),
         typeof(Pages.EditRunPage),
     ];
-
-    protected override void OnInitialized()
-    {
-        ThemeService.OnChange += OnThemeChanged;
-    }
 
     private static bool RequiresGuildSetupGate(RouteData routeData) =>
         GuildSetupGatedPages.Contains(routeData.PageType);
@@ -56,25 +41,8 @@
                 }
             </NotAuthorized>
             <Authorizing>
-                <FluentProgressRing />
+                <FluentSpinner />
             </Authorizing>
         </AuthorizeRouteView>
     };
-
-    private void OnModeChanged(DesignThemeModes mode)
-    {
-        _mode = mode;
-        ThemeService.SetMode(mode);
-    }
-
-    private void OnThemeChanged()
-    {
-        _mode = ThemeService.Mode;
-        InvokeAsync(StateHasChanged);
-    }
-
-    public void Dispose()
-    {
-        ThemeService.OnChange -= OnThemeChanged;
-    }
 }

@@ -15,7 +15,7 @@
 @inject ToastHelper Toast
 @inject IJSRuntime JS
 
-<FluentToastProvider />
+<FluentProviders />
 
 <div style="min-block-size:100svh;display:flex;flex-direction:column">
     <!-- Skip-to-content link for keyboard users -->
@@ -24,22 +24,22 @@
     <!-- Top navbar -->
     <header style="background:var(--neutral-layer-4);border-bottom:1px solid var(--neutral-stroke-rest);padding:0 16px">
         <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Style="align-items:center;height:48px">
-            <FluentAnchor Href="/runs" Style="font-weight:700;font-size:1.1rem;text-decoration:none">@Loc["nav.logo"]</FluentAnchor>
+            <FluentLink Href="/runs" Style="font-weight:700;font-size:1.1rem;text-decoration:none">@Loc["nav.logo"]</FluentLink>
 
             <AuthorizeView>
                 <Authorized Context="accountAuth">
                     @* Plain <div> (not FluentStack) so `.desktop-nav { display: none }` isn't
                        overridden by FluentStack's inline display:flex at narrow viewports. *@
                     <div class="desktop-nav">
-                        <FluentAnchor Href="/runs" Class="@NavLinkClass("/runs")" aria-current="@AriaCurrent("/runs")">@Loc["nav.runs"]</FluentAnchor>
-                        <FluentAnchor Href="/guild" Class="@NavLinkClass("/guild")" aria-current="@AriaCurrent("/guild")">@Loc["nav.guild"]</FluentAnchor>
-                        <FluentAnchor Href="/characters" Class="@NavLinkClass("/characters")" aria-current="@AriaCurrent("/characters")">@Loc["nav.characters"]</FluentAnchor>
+                        <FluentLink Href="/runs" Class="@NavLinkClass("/runs")" aria-current="@AriaCurrent("/runs")">@Loc["nav.runs"]</FluentLink>
+                        <FluentLink Href="/guild" Class="@NavLinkClass("/guild")" aria-current="@AriaCurrent("/guild")">@Loc["nav.guild"]</FluentLink>
+                        <FluentLink Href="/characters" Class="@NavLinkClass("/characters")" aria-current="@AriaCurrent("/characters")">@Loc["nav.characters"]</FluentLink>
                         <AuthorizeView Roles="SiteAdmin" Context="adminAuth">
-                            <FluentAnchor Href="/admin/reference" Class="@NavLinkClass("/admin")" aria-current="@AriaCurrent("/admin")">@Loc["nav.admin"]</FluentAnchor>
+                            <FluentLink Href="/admin/reference" Class="@NavLinkClass("/admin")" aria-current="@AriaCurrent("/admin")">@Loc["nav.admin"]</FluentLink>
                         </AuthorizeView>
                     </div>
                     <div style="margin-inline-start:auto;display:flex;align-items:center;gap:4px">
-                        <FluentButton Appearance="Appearance.Stealth"
+                        <FluentButton Appearance="ButtonAppearance.Subtle"
                                       Class="mobile-nav-toggle toolbar-icon-button"
                                       Title="@Loc["nav.toggleMenu"]"
                                       aria-label="@Loc["nav.toggleMenu"]"
@@ -48,7 +48,7 @@
                                       OnClick="@ToggleMobileMenu">
                             &#9776;
                         </FluentButton>
-                        <FluentButton Appearance="Appearance.Stealth"
+                        <FluentButton Appearance="ButtonAppearance.Subtle"
                                       Class="toolbar-icon-button"
                                       Title="@_themeTooltip"
                                       aria-label="@_themeTooltip"
@@ -56,7 +56,7 @@
                             @_themeIcon
                         </FluentButton>
                         <div class="account-menu-container">
-                            <FluentButton Appearance="Appearance.Stealth"
+                            <FluentButton Appearance="ButtonAppearance.Subtle"
                                           Class="account-menu-trigger"
                                           Title="@SelectedCharacterName(accountAuth.User)"
                                           aria-label="@Loc["nav.accountMenu", SelectedCharacterName(accountAuth.User)]"
@@ -89,7 +89,7 @@
                                         @Loc["nav.admin"]
                                     </a>
                                 </AuthorizeView>
-                                <FluentButton Appearance="Appearance.Stealth"
+                                <FluentButton Appearance="ButtonAppearance.Subtle"
                                               Class="account-menu-item account-sign-out"
                                               OnClick="@HandleLogout">
                                     @Loc["nav.signOut"]
@@ -100,14 +100,14 @@
                 </Authorized>
                 <NotAuthorized>
                     <div style="margin-inline-start:auto;display:flex;align-items:center;gap:4px">
-                        <FluentButton Appearance="Appearance.Stealth"
+                        <FluentButton Appearance="ButtonAppearance.Subtle"
                                       Class="toolbar-icon-button"
                                       Title="@_themeTooltip"
                                       aria-label="@_themeTooltip"
                                       OnClick="@ToggleTheme">
                             @_themeIcon
                         </FluentButton>
-                        <FluentAnchor Href="/login">@Loc["nav.signIn"]</FluentAnchor>
+                        <FluentLink Href="/login">@Loc["nav.signIn"]</FluentLink>
                     </div>
                 </NotAuthorized>
             </AuthorizeView>
@@ -121,11 +121,11 @@
                  class="mobile-menu @(_showMobileMenu ? "open" : "")"
                  style="background:var(--neutral-layer-4);border-bottom:1px solid var(--neutral-stroke-rest);padding:8px 16px">
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="4">
-                    <FluentAnchor Href="/runs" Class="@NavLinkClass("/runs")" aria-current="@AriaCurrent("/runs")">@Loc["nav.runs"]</FluentAnchor>
-                    <FluentAnchor Href="/guild" Class="@NavLinkClass("/guild")" aria-current="@AriaCurrent("/guild")">@Loc["nav.guild"]</FluentAnchor>
-                    <FluentAnchor Href="/characters" Class="@NavLinkClass("/characters")" aria-current="@AriaCurrent("/characters")">@Loc["nav.characters"]</FluentAnchor>
+                    <FluentLink Href="/runs" Class="@NavLinkClass("/runs")" aria-current="@AriaCurrent("/runs")">@Loc["nav.runs"]</FluentLink>
+                    <FluentLink Href="/guild" Class="@NavLinkClass("/guild")" aria-current="@AriaCurrent("/guild")">@Loc["nav.guild"]</FluentLink>
+                    <FluentLink Href="/characters" Class="@NavLinkClass("/characters")" aria-current="@AriaCurrent("/characters")">@Loc["nav.characters"]</FluentLink>
                     <AuthorizeView Roles="SiteAdmin" Context="adminMobileAuth">
-                        <FluentAnchor Href="/admin/reference" Class="@NavLinkClass("/admin")" aria-current="@AriaCurrent("/admin")">@Loc["nav.admin"]</FluentAnchor>
+                        <FluentLink Href="/admin/reference" Class="@NavLinkClass("/admin")" aria-current="@AriaCurrent("/admin")">@Loc["nav.admin"]</FluentLink>
                     </AuthorizeView>
                 </FluentStack>
             </nav>
@@ -144,15 +144,15 @@
          appsettings.json to point at your modified source repository. -->
     <footer class="app-footer">
         <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Wrap="true" Class="footer-legal">
-            <FluentAnchor Href="/privacy">@Loc["footer.privacyPolicy"]</FluentAnchor>
+            <FluentLink Href="/privacy">@Loc["footer.privacyPolicy"]</FluentLink>
             <span>|</span>
-            <FluentAnchor Href="@_sourceUrl" Target="_blank" rel="noopener external">@Loc["footer.source"]</FluentAnchor>
+            <FluentLink Href="@_sourceUrl" Target="LinkTarget.Blank">@Loc["footer.source"]</FluentLink>
         </FluentStack>
         <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="4" Wrap="true" Class="footer-language">
             @foreach (var locale in SupportedLocales.All)
             {
                 var labelKey = SupportedLocales.LabelKeyOrDefault(locale);
-                <FluentButton Appearance="Appearance.Stealth"
+                <FluentButton Appearance="ButtonAppearance.Subtle"
                               Class="@LanguageButtonClass(locale)"
                               aria-pressed="@IsCurrentLocale(locale).ToString().ToLowerInvariant()"
                               OnClick="@(() => ChangeLocaleAsync(locale))"
@@ -304,7 +304,7 @@
 
     private void UpdateThemeDisplay()
     {
-        var isDark = ThemeService.Mode == DesignThemeModes.Dark;
+        var isDark = ThemeService.Mode == ThemeMode.Dark;
         _themeIcon = isDark ? "\u2600\ufe0f" : "\ud83c\udf19";
         _themeTooltip = isDark ? Loc["theme.switchToLight"] : Loc["theme.switchToDark"];
     }
