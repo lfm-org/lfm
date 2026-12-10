@@ -76,6 +76,10 @@ public class RunsPage(IPage page)
     public ILocator RosterRoleColumnTitle(string role) =>
         _page.GetByTestId($"roster-role-title-{role}");
 
+    /// <summary>Raised surface that holds the run detail signup panel.</summary>
+    public ILocator SignupSurface =>
+        _page.GetByTestId("run-signup-surface");
+
     /// <summary>Character dropdown in the run detail signup panel.</summary>
     public ILocator SignupCharacterSelect =>
         _page.Locator(".run-signup-panel fluent-dropdown").First;
