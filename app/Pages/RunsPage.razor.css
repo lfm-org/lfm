@@ -159,7 +159,7 @@
     padding-block: 18px;
     padding-inline: 20px;
     color: var(--colorNeutralForeground3);
-    background: var(--colorNeutralBackground3);
+    background: var(--colorNeutralBackground1Hover);
     border: 1px solid var(--colorNeutralStroke1);
     border-radius: var(--borderRadiusLarge);
 }
@@ -186,7 +186,7 @@
     padding-block: 6px 4px;
     padding-inline: 14px;
     margin: 0;
-    background: var(--colorNeutralBackground3);
+    background: var(--colorNeutralBackground1Hover);
     border-block-end: 1px solid var(--colorNeutralStroke1);
 }
 
@@ -211,7 +211,10 @@
 
 @media (hover: hover) and (pointer: fine) {
     .runs-past-toggle:hover {
-        background: var(--colorNeutralBackground3Hover);
+        background: var(--colorNeutralBackground1Selected);
+        /* The rest link colour falls below 4.5:1 on the dark hover fill;
+           the link-hover token clears it in both themes. */
+        color: var(--colorBrandForegroundLinkHover);
     }
 }
 
@@ -236,9 +239,9 @@
     block-size: 72px;
     border-radius: var(--borderRadiusLarge);
     background: linear-gradient(90deg,
-            var(--colorNeutralBackground3) 0%,
-            var(--colorNeutralBackground3Hover) 50%,
-            var(--colorNeutralBackground3) 100%);
+            var(--colorNeutralBackground1Hover) 0%,
+            var(--colorNeutralBackground1Selected) 50%,
+            var(--colorNeutralBackground1Hover) 100%);
     background-size: 200% 100%;
 }
 
@@ -425,7 +428,7 @@
 }
 
 .run-signup-surface {
-    background: var(--colorNeutralBackground3);
+    background: var(--colorNeutralBackground1Hover);
     color: var(--colorNeutralForeground1);
     border: 1px solid var(--colorNeutralStroke1);
     border-radius: var(--borderRadiusLarge);
@@ -510,7 +513,7 @@
 }
 
 .run-roster-empty {
-    background: var(--colorNeutralBackground3);
+    background: var(--colorNeutralBackground1Hover);
     border: 1px solid var(--colorNeutralStroke1);
     border-radius: var(--borderRadiusLarge);
     padding-block: 18px;
