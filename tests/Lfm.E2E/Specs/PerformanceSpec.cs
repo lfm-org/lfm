@@ -265,8 +265,10 @@ public class PerformanceSpec(RunsFixture fixture, ITestOutputHelper output)
                     var navBar = new NavBar(page);
                     if (!await navBar.CharactersLink.IsVisibleAsync())
                     {
-                        await page.GetByRole(AriaRole.Button, new() { Name = "Toggle navigation menu" })
-                            .ClickAsync();
+                        // Mobile viewport: the hamburger is a Fluent v5 button whose role
+                        // lives in ElementInternals, so locate it by class.
+                        await navBar.MobileNavToggle.ClickAsync();
+                        Output.WriteLine($"[PERF] {viewport.Name}: opened mobile navigation");
                         await Assertions.Expect(navBar.CharactersLink)
                             .ToBeVisibleAsync(new() { Timeout = 5000 });
                     }
