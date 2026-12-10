@@ -16,15 +16,15 @@ public class RunsPage(IPage page)
     /// has fully loaded (the nav bar also has a "Runs" link, making text matching ambiguous).
     /// </summary>
     public ILocator Heading =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Create Run" });
+        _page.FluentButton("Create Run");
 
     /// <summary>"Create Run" button in the page header (navigates to /runs/new).</summary>
     public ILocator CreateRunButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Create Run" });
+        _page.FluentButton("Create Run");
 
     /// <summary>"Refresh" button in the page header.</summary>
     public ILocator RefreshButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Refresh" });
+        _page.FluentButton("Refresh");
 
     /// <summary>A run item in the list panel, identified by its run ID data-testid attribute.</summary>
     public ILocator RunItem(string runId) =>
@@ -54,7 +54,7 @@ public class RunsPage(IPage page)
 
     /// <summary>"Edit" button in the run detail panel (links to /runs/{id}/edit).</summary>
     public ILocator EditButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Edit" });
+        _page.FluentButton("Edit");
 
     /// <summary>"Select a run to see details." placeholder text.</summary>
     public ILocator SelectRunPlaceholder =>
@@ -69,24 +69,28 @@ public class RunsPage(IPage page)
     public ILocator RunCompositionRoleChip(string runId, string role) =>
         RunItem(runId).Locator($".run-list-item__roleslot--{role}");
 
-    public ILocator OpenRoleSlots =>
-        _page.GetByText("Open slot", new() { Exact = true });
+    /// <summary>Attending-roster role column headings (Tank, Healer, DPS).</summary>
+    public ILocator RosterRoleColumnTitles =>
+        _page.Locator("[data-testid^='roster-role-title-']");
+
+    public ILocator RosterRoleColumnTitle(string role) =>
+        _page.GetByTestId($"roster-role-title-{role}");
 
     /// <summary>Character dropdown in the run detail signup panel.</summary>
     public ILocator SignupCharacterSelect =>
-        _page.Locator(".run-signup-panel fluent-select").First;
+        _page.Locator(".run-signup-panel fluent-dropdown").First;
 
     /// <summary>"Sign up" button in the run detail signup panel.</summary>
     public ILocator SignupButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Sign up" });
+        _page.FluentButton("Sign up");
 
     /// <summary>"Cancel signup" button shown after the current user has signed up.</summary>
     public ILocator CancelSignupButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Cancel signup" });
+        _page.FluentButton("Cancel signup");
 
     /// <summary>"Yes, cancel signup" button in the signup cancellation confirmation dialog.</summary>
     public ILocator ConfirmCancelSignupButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Yes, cancel signup" });
+        _page.FluentButton("Yes, cancel signup");
 
     /// <summary>Current-user signup confirmation label in the run detail signup panel.</summary>
     public ILocator SignedUpAs(string characterName) =>
@@ -124,36 +128,36 @@ public class RunsPage(IPage page)
 
     /// <summary>"Create Run" submit button on the create-run form.</summary>
     public ILocator CreateRunSubmitButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Create Run" });
+        _page.FluentButton("Create Run");
 
     public ILocator CreateRunSubmitReason =>
         _page.Locator(".run-submit-reason");
 
     /// <summary>"Cancel" button on the create-run form.</summary>
     public ILocator CreateRunCancelButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Cancel" });
+        _page.FluentButton("Cancel");
 
     // ---- Edit Run form (/runs/{id}/edit) ----
 
     /// <summary>"Save Changes" button on the edit-run form.</summary>
     public ILocator SaveChangesButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Save Changes" });
+        _page.FluentButton("Save Changes");
 
     /// <summary>"Delete Run" button on the edit-run form (opens delete confirmation).</summary>
     public ILocator DeleteRunButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Delete Run" });
+        _page.FluentButton("Delete Run");
 
     public ILocator DangerZone =>
         _page.Locator(".danger-zone");
 
     /// <summary>"Yes, delete" button in the delete confirmation card.</summary>
     public ILocator ConfirmDeleteButton =>
-        _page.GetByRole(AriaRole.Button, new() { Name = "Yes, delete" });
+        _page.FluentButton("Yes, delete");
 
     /// <summary>"Cancel" button in the delete confirmation card.</summary>
     public ILocator DeleteCancelButton =>
         _page.Locator("dialog.confirm-dialog")
-            .GetByRole(AriaRole.Button, new() { Name = "Cancel" });
+            .FluentButton("Cancel");
 
     /// <summary>"Run saved successfully." success banner.</summary>
     public ILocator SaveSuccessBanner =>
