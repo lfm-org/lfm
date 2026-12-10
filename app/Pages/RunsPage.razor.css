@@ -11,11 +11,11 @@
 .runs-sidebar {
     inline-size: 100%;
     flex-shrink: 0;
-    background: var(--fill-color);
-    color: var(--neutral-foreground-rest);
-    border: calc(var(--stroke-width) * 1px) solid var(--neutral-stroke-layer-rest);
-    border-radius: calc(var(--layer-corner-radius) * 1px);
-    box-shadow: var(--elevation-shadow-card-rest);
+    background: var(--colorNeutralBackground1);
+    color: var(--colorNeutralForeground1);
+    border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+    border-radius: var(--borderRadiusLarge);
+    box-shadow: var(--shadow4);
     overflow: hidden;
 }
 
@@ -59,11 +59,11 @@
         order: 2;
         inline-size: 100%;
         margin-block-end: 16px;
-        background: var(--fill-color);
-        color: var(--neutral-foreground-rest);
-        border: calc(var(--stroke-width) * 1px) solid var(--neutral-stroke-layer-rest);
-        border-radius: calc(var(--layer-corner-radius) * 1px);
-        box-shadow: var(--elevation-shadow-card-rest);
+        background: var(--colorNeutralBackground1);
+        color: var(--colorNeutralForeground1);
+        border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+        border-radius: var(--borderRadiusLarge);
+        box-shadow: var(--shadow4);
         overflow: hidden;
     }
 
@@ -99,28 +99,28 @@
         padding-block: 10px;
         padding-inline: 12px;
         text-align: center;
-        color: var(--neutral-foreground-hint-rest);
-        border: 1px solid var(--neutral-stroke-rest);
-        border-radius: calc(var(--control-corner-radius) * 1px);
+        color: var(--colorNeutralForeground3);
+        border: 1px solid var(--colorNeutralStroke1);
+        border-radius: var(--borderRadiusMedium);
         cursor: pointer;
     }
 
     .run-mobile-detail-toggle:focus-visible {
-        outline: 2px solid var(--accent-fill-rest);
+        outline: 2px solid var(--colorStrokeFocus2);
         outline-offset: 2px;
     }
 
     .runs-detail {
         order: 1;
         box-sizing: border-box;
-        background: var(--fill-color);
-        color: var(--neutral-foreground-rest);
-        border: calc(var(--stroke-width) * 1px) solid var(--neutral-stroke-layer-rest);
+        background: var(--colorNeutralBackground1);
+        color: var(--colorNeutralForeground1);
+        border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
         border-block-start: 0;
-        border-radius: calc(var(--layer-corner-radius) * 1px);
+        border-radius: var(--borderRadiusLarge);
         border-start-start-radius: 0;
         border-start-end-radius: 0;
-        box-shadow: var(--elevation-shadow-card-rest);
+        box-shadow: var(--shadow4);
         margin-block-end: 16px;
         padding-block: 0 18px;
         padding-inline: 18px;
@@ -130,7 +130,7 @@
         display: none;
     }
 
-    .runs-detail fluent-card {
+    .runs-detail .fluent-card {
         display: none;
     }
 
@@ -158,16 +158,16 @@
     max-inline-size: 28rem;
     padding-block: 18px;
     padding-inline: 20px;
-    color: var(--neutral-foreground-hint-rest);
-    background: var(--neutral-fill-rest);
-    border: 1px solid var(--neutral-stroke-rest);
-    border-radius: calc(var(--layer-corner-radius) * 1px);
+    color: var(--colorNeutralForeground3);
+    background: var(--colorNeutralBackground3);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusLarge);
 }
 
 .runs-detail-empty-title {
     margin-block: 0 6px;
     margin-inline: 0;
-    color: var(--neutral-foreground-rest);
+    color: var(--colorNeutralForeground1);
     font-size: 1.05rem;
     font-weight: 600;
 }
@@ -182,12 +182,12 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     padding-block: 6px 4px;
     padding-inline: 14px;
     margin: 0;
-    background: var(--neutral-fill-rest);
-    border-block-end: 1px solid var(--neutral-stroke-rest);
+    background: var(--colorNeutralBackground3);
+    border-block-end: 1px solid var(--colorNeutralStroke1);
 }
 
 .runs-past-toggle {
@@ -199,19 +199,19 @@
     padding-inline: 14px;
     text-align: center;
     font-size: 0.85em;
-    color: var(--accent-fill-rest);
+    color: var(--colorBrandForegroundLink);
     cursor: pointer;
-    border-block-start: 1px solid var(--neutral-stroke-rest);
+    border-block-start: 1px solid var(--colorNeutralStroke1);
 }
 
 .runs-past-toggle:focus-visible {
-    outline: 2px solid var(--accent-fill-rest);
+    outline: 2px solid var(--colorStrokeFocus2);
     outline-offset: -2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .runs-past-toggle:hover {
-        background: var(--neutral-fill-hover);
+        background: var(--colorNeutralBackground3Hover);
     }
 }
 
@@ -234,11 +234,11 @@
 
 .run-skeleton {
     block-size: 72px;
-    border-radius: calc(var(--layer-corner-radius) * 1px);
+    border-radius: var(--borderRadiusLarge);
     background: linear-gradient(90deg,
-            var(--neutral-fill-rest) 0%,
-            var(--neutral-fill-hover) 50%,
-            var(--neutral-fill-rest) 100%);
+            var(--colorNeutralBackground3) 0%,
+            var(--colorNeutralBackground3Hover) 50%,
+            var(--colorNeutralBackground3) 100%);
     background-size: 200% 100%;
 }
 
@@ -274,11 +274,11 @@
     display: contents;
 }
 
-.run-detail-main > fluent-card {
+.run-detail-main > .fluent-card {
     order: 0;
 }
 
-.run-detail-main ::deep fluent-card.run-detail-card--artwork {
+.run-detail-main ::deep .fluent-card.run-detail-card--artwork {
     padding: 0;
     overflow: hidden;
 }
@@ -306,7 +306,7 @@
         min-inline-size: 0;
     }
 
-    .run-detail-main > fluent-card,
+    .run-detail-main > .fluent-card,
     .run-signup-rail,
     .run-roster {
         order: initial;
@@ -337,7 +337,7 @@
     padding-inline: 22px;
     color: white;
     background-color: rgb(18 18 18);
-    border-radius: calc(var(--layer-corner-radius) * 1px);
+    border-radius: var(--borderRadiusLarge);
     overflow: hidden;
     isolation: isolate;
 }
@@ -390,7 +390,7 @@
 
 .run-detail-description {
     font-style: italic;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     margin: 4px 0 0 0;
 }
 
@@ -410,25 +410,25 @@
 }
 
 .run-detail-summary--artwork fluent-button {
-    --neutral-stroke-rest: rgba(255, 255, 255, 0.58);
-    --neutral-foreground-rest: white;
+    --colorNeutralStroke1: rgba(255, 255, 255, 0.58);
+    --colorNeutralForeground1: white;
 }
 
 ::deep .run-detail-meta {
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     font-size: 0.9em;
 }
 
 ::deep .run-detail-meta strong {
-    color: var(--neutral-foreground-rest);
+    color: var(--colorNeutralForeground1);
     font-weight: 600;
 }
 
 .run-signup-surface {
-    background: var(--neutral-fill-rest);
-    color: var(--neutral-foreground-rest);
-    border: 1px solid var(--neutral-stroke-rest);
-    border-radius: calc(var(--layer-corner-radius) * 1px);
+    background: var(--colorNeutralBackground3);
+    color: var(--colorNeutralForeground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusLarge);
     padding-block: 12px;
     padding-inline: 14px;
 }
@@ -445,7 +445,7 @@
     letter-spacing: 0.08em;
     font-size: 1.1em;
     font-weight: 700;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     margin: 20px 0 12px 0;
 }
 
@@ -462,7 +462,7 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 600;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     font-size: 0.95em;
     margin: 0 0 8px 0;
 }
@@ -510,10 +510,10 @@
 }
 
 .run-roster-empty {
-    background: var(--neutral-fill-rest);
-    border: 1px solid var(--neutral-stroke-rest);
-    border-radius: calc(var(--layer-corner-radius) * 1px);
+    background: var(--colorNeutralBackground3);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: var(--borderRadiusLarge);
     padding-block: 18px;
     padding-inline: 14px;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
 }

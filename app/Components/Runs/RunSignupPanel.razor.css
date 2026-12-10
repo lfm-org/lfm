@@ -9,7 +9,7 @@
     margin: 0;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--neutral-foreground-rest);
+    color: var(--colorNeutralForeground1);
 }
 
 .run-signup-current {
@@ -32,7 +32,7 @@
     display: inline-flex;
     gap: 0.35rem;
     align-items: center;
-    color: var(--neutral-foreground-hint-rest);
+    color: var(--colorNeutralForeground3);
     font-size: 0.9rem;
 }
 
@@ -68,7 +68,8 @@
     grid-area: actions;
 }
 
-::deep .run-signup-field fluent-select {
+::deep .run-signup-field fluent-field,
+::deep .run-signup-field fluent-dropdown {
     inline-size: 100%;
     min-inline-size: 0;
 }
