@@ -22,34 +22,34 @@
 <PageTitle>@Loc["editRun.title"]</PageTitle>
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="16" Style="max-inline-size:800px">
-    <FluentLabel Typo="Typography.H1">@Loc["editRun.title"]</FluentLabel>
+    <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true">@Loc["editRun.title"]</FluentText>
 
     @switch (_state)
     {
         case LoadingState<RunDetailDto>.Idle:
         case LoadingState<RunDetailDto>.Loading:
-            <FluentProgressRing />
+            <FluentSpinner />
             break;
 
         case LoadingState<RunDetailDto>.Failure f:
-            <FluentMessageBar Intent="MessageIntent.Error">@f.Message</FluentMessageBar>
-            <FluentButton Appearance="Appearance.Outline" OnClick="@(() => Nav.NavigateTo("/runs"))">
+            <FluentMessageBar Intent="MessageBarIntent.Error">@f.Message</FluentMessageBar>
+            <FluentButton Appearance="ButtonAppearance.Outline" OnClick="@(() => Nav.NavigateTo("/runs"))">
                 @Loc["editRun.backToRuns"]
             </FluentButton>
             break;
 
         case LoadingState<RunDetailDto>.Success s:
-            <FluentButton Appearance="Appearance.Outline" OnClick="@NavigateBackToRuns" Disabled="@(_saving || _deleting)">
+            <FluentButton Appearance="ButtonAppearance.Outline" OnClick="@NavigateBackToRuns" Disabled="@(_saving || _deleting)">
                 @Loc["editRun.backToRuns"]
             </FluentButton>
 
             <FluentCard Class="run-form-card">
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
-                    <FluentLabel Typo="Typography.H4">@Loc["editRun.runDetails"]</FluentLabel>
+                    <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["editRun.runDetails"]</FluentText>
 
                     @if (_hasSignups)
                     {
-                        <FluentMessageBar Class="run-locked-fields-reason" Intent="MessageIntent.Info">
+                        <FluentMessageBar Class="run-locked-fields-reason" Intent="MessageBarIntent.Info">
                             @Loc["editRun.lockedFieldsAfterSignups"]
                         </FluentMessageBar>
                     }
@@ -85,13 +85,14 @@
                                 <FluentSelect Id="instance-select"
                                               Label="@Loc["createRun.instance"]"
                                               TOption="string"
+                                              TValue="string"
                                               Value="@_form.InstanceId.ToString()"
                                               ValueChanged="@HandleInstanceChanged"
                                               Disabled="@(_saving || _hasSignups)">
-                                    <FluentOption Value="0">@Loc["createRun.selectInstance"]</FluentOption>
+                                    <FluentOption TValue="string" Value="@("0")">@Loc["createRun.selectInstance"]</FluentOption>
                                     @foreach (var opt in _form.FilteredInstances)
                                     {
-                                        <FluentOption Value="@opt.InstanceId.ToString()">@opt.Name</FluentOption>
+                                        <FluentOption TValue="string" Value="@opt.InstanceId.ToString()">@opt.Name</FluentOption>
                                     }
                                 </FluentSelect>
                             }
@@ -134,7 +135,7 @@
                                            FluentButton Title maps into aria-label, so the tooltip lives
                                            on a wrapper instead. *@
                                         <span title="@Loc["createRun.keyLevel.wnlDescription"]">
-                                            <FluentButton Appearance="Appearance.Outline"
+                                            <FluentButton Appearance="ButtonAppearance.Outline"
                                                           OnClick="@(() => _form.KeystoneLevel = 10)"
                                                           Disabled="@_saving">
                                                 @Loc["createRun.keyLevel.wnl"]
@@ -175,7 +176,7 @@
                             }
                             else
                             {
-                                <FluentButton Appearance="Appearance.Stealth"
+                                <FluentButton Appearance="ButtonAppearance.Subtle"
                                               OnClick="@(() => _form.ShowSignupClose = true)"
                                               Disabled="@_saving">
                                     @Loc["createRun.addSignupDeadline"]
@@ -193,7 +194,7 @@
                                                 Value="@_form.Description"
                                                 ValueChanged="@(v => _form.Description = v ?? string.Empty)"
                                                 Disabled="@_saving"
-                                                Rows="5"
+                                                Height="7.25rem"
                                                 Resize="TextAreaResize.Vertical"
                                                 @attributes="DescriptionAttrs" />
                                 <small class="field__hint">@(Loc["createRun.description.charCount", _form.Description.Length])</small>
@@ -206,7 +207,7 @@
                         <div class="run-form-section__fields">
                             @if (_inlineError is not null)
                             {
-                                <FluentMessageBar Intent="MessageIntent.Error">
+                                <FluentMessageBar Intent="MessageBarIntent.Error">
                                     @foreach (var m in _inlineError.Messages)
                                     {
                                         <div>@m</div>
@@ -215,12 +216,12 @@
                             }
 
                             <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Wrap="true">
-                                <FluentButton Appearance="Appearance.Accent"
+                                <FluentButton Appearance="ButtonAppearance.Primary"
                                               OnClick="@HandleSave"
                                               Disabled="@(_saving || _deleting)">
                                     @(_saving ? Loc["common.loading"] : Loc["editRun.saveChanges"])
                                 </FluentButton>
-                                <FluentButton Appearance="Appearance.Outline"
+                                <FluentButton Appearance="ButtonAppearance.Outline"
                                               OnClick="@HandleCancel"
                                               Disabled="@(_saving || _deleting)">
                                     @Loc["editRun.cancel"]
@@ -233,10 +234,10 @@
 
             <FluentCard Class="danger-zone">
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-                    <FluentLabel Typo="Typography.H4">@Loc["editRun.dangerZone"]</FluentLabel>
+                    <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["editRun.dangerZone"]</FluentText>
                     <FluentLabel>@Loc["editRun.deleteRunHelp"]</FluentLabel>
                     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Wrap="true">
-                        <FluentButton Appearance="Appearance.Outline"
+                        <FluentButton Appearance="ButtonAppearance.Outline"
                                       OnClick="@ShowDeleteConfirm"
                                       Disabled="@(_saving || _deleting)"
                                       Style="color:var(--error)">
@@ -251,16 +252,16 @@
                     aria-labelledby="delete-dialog-title"
                     aria-describedby="delete-dialog-body">
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-                    <FluentLabel Typo="Typography.H5" Id="delete-dialog-title">@Loc["editRun.confirmDelete"]</FluentLabel>
+                    <FluentText As="TextTag.H5" Size="TextSize.Size400" Weight="TextWeight.Semibold" Block="true" Id="delete-dialog-title">@Loc["editRun.confirmDelete"]</FluentText>
                     <FluentLabel Id="delete-dialog-body">@Loc["editRun.confirmDeleteBody"]</FluentLabel>
                     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Wrap="true">
-                        <FluentButton Appearance="Appearance.Accent"
+                        <FluentButton Appearance="ButtonAppearance.Primary"
                                       OnClick="@HandleDelete"
                                       Disabled="@(_saving || _deleting)"
                                       Style="background:var(--error)">
                             @(_deleting ? Loc["editRun.deleting"] : Loc["editRun.yesDelete"])
                         </FluentButton>
-                        <FluentButton Appearance="Appearance.Outline"
+                        <FluentButton Appearance="ButtonAppearance.Outline"
                                       OnClick="@CloseDeleteConfirm"
                                       Disabled="@(_saving || _deleting)"
                                       autofocus="true">
@@ -272,7 +273,7 @@
 
             <FluentCard>
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-                    <FluentLabel Typo="Typography.H4">@Loc["editRun.rosterSignedUp", s.Value.RunCharacters.Count]</FluentLabel>
+                    <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["editRun.rosterSignedUp", s.Value.RunCharacters.Count]</FluentText>
                     @if (s.Value.RunCharacters.Count > 0)
                     {
                         @foreach (var group in GroupByAttendance(s.Value.RunCharacters))

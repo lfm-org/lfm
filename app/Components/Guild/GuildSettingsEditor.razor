@@ -5,7 +5,7 @@
 <EditForm Model="@this">
     <FluentStack Orientation="Orientation.Vertical" VerticalGap="16" Style="max-width:640px">
 
-        <FluentSelect TOption="string"
+        <FluentSelect TOption="string" TValue="string"
             Id="guild-timezone"
             Label="@Loc["guildAdmin.settings.timezone"]"
             Value="@Timezone"
@@ -14,11 +14,11 @@
             Style="max-width:320px">
             @foreach (var tz in TimezoneOptions)
             {
-                <FluentOption TOption="string" Value="@tz">@tz</FluentOption>
+                <FluentOption TValue="string" Value="@tz">@tz</FluentOption>
             }
         </FluentSelect>
 
-        <FluentSelect TOption="string"
+        <FluentSelect TOption="string" TValue="string"
             Id="guild-locale"
             Label="@Loc["guildAdmin.settings.locale"]"
             Value="@Locale"
@@ -27,7 +27,7 @@
             Style="max-width:320px">
             @foreach (var loc in LocaleOptions)
             {
-                <FluentOption TOption="string" Value="@loc.Value">@loc.Label</FluentOption>
+                <FluentOption TValue="string" Value="@loc.Value">@loc.Label</FluentOption>
             }
         </FluentSelect>
 
@@ -37,19 +37,19 @@
             Value="@Slogan"
             ValueChanged="@SloganChanged"
             Disabled="@Saving"
-            Rows="2"
+            Height="3.5rem"
             Style="max-inline-size:480px"
             @attributes="SloganAttrs" />
 
         @if (RankPermissions.Count > 0)
         {
             <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-                <FluentLabel Typo="Typography.H4">@Loc["guildAdmin.settings.rankPermissions"]</FluentLabel>
+                <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["guildAdmin.settings.rankPermissions"]</FluentText>
                 @foreach (var perm in RankPermissions)
                 {
                     <FluentCard Style="box-sizing:border-box;display:block;inline-size:100%;min-block-size:8rem">
                         <FluentStack Orientation="Orientation.Vertical" VerticalGap="4">
-                            <FluentLabel Typo="Typography.Body">@Loc["guildAdmin.settings.rank", perm.Rank]</FluentLabel>
+                            <FluentText Size="TextSize.Size300">@Loc["guildAdmin.settings.rank", perm.Rank]</FluentText>
                             <FluentCheckbox
                                 Label="@Loc["guildAdmin.settings.canCreateRuns"]"
                                 Value="@perm.CanCreateGuildRuns"
@@ -74,7 +74,7 @@
         <div>
             <FluentButton
                 Type="ButtonType.Button"
-                Appearance="Appearance.Accent"
+                Appearance="ButtonAppearance.Primary"
                 OnClick="@HandleSaveClicked"
                 Disabled="@Saving">
                 @(Saving ? Loc["guildAdmin.settings.saving"] : Loc["guildAdmin.settings.save"])

@@ -17,19 +17,20 @@
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="16">
     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="12" Wrap="true" Style="align-items:center">
-        <FluentLabel Typo="Typography.H1" Style="flex:1">@Loc["characters.title"]</FluentLabel>
+        <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true" Style="flex:1">@Loc["characters.title"]</FluentText>
         <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="8" Wrap="true" Style="align-items:center">
             <FluentSelect Id="characters-sort"
                           Label="@Loc["characters.sort"]"
                           TOption="string"
+                          TValue="string"
                           Value="@SortValue"
                           ValueChanged="@HandleSortChanged"
                           Disabled="@loading"
                           Style="max-inline-size:180px">
-                <FluentOption TOption="string" Value="@DefaultSortValue">@Loc["characters.sort.default"]</FluentOption>
-                <FluentOption TOption="string" Value="@NameSortValue">@Loc["characters.sort.name"]</FluentOption>
+                <FluentOption TValue="string" Value="@DefaultSortValue">@Loc["characters.sort.default"]</FluentOption>
+                <FluentOption TValue="string" Value="@NameSortValue">@Loc["characters.sort.name"]</FluentOption>
             </FluentSelect>
-            <FluentButton Appearance="Appearance.Outline" OnClick="@RefreshCharacters" Disabled="@loading">
+            <FluentButton Appearance="ButtonAppearance.Outline" OnClick="@RefreshCharacters" Disabled="@loading">
                 @Loc["characters.refresh"]
             </FluentButton>
         </FluentStack>
@@ -39,15 +40,15 @@
     {
         case LoadingState<IReadOnlyList<CharacterDto>>.Idle:
         case LoadingState<IReadOnlyList<CharacterDto>>.Loading:
-            <FluentProgressRing />
+            <FluentSpinner />
             break;
 
         case LoadingState<IReadOnlyList<CharacterDto>>.Failure f:
-            <FluentMessageBar Intent="MessageIntent.Error">@f.Message</FluentMessageBar>
+            <FluentMessageBar Intent="MessageBarIntent.Error">@f.Message</FluentMessageBar>
             break;
 
         case LoadingState<IReadOnlyList<CharacterDto>>.Success s when s.Value.Count == 0:
-            <FluentMessageBar Intent="MessageIntent.Info">
+            <FluentMessageBar Intent="MessageBarIntent.Info">
                 @Loc["characters.empty"]
             </FluentMessageBar>
             break;
@@ -57,11 +58,11 @@
             var selectedCharacter = SelectedCharacter;
             @if (!string.IsNullOrEmpty(selectError))
             {
-                <FluentMessageBar Intent="MessageIntent.Error">@selectError</FluentMessageBar>
+                <FluentMessageBar Intent="MessageBarIntent.Error">@selectError</FluentMessageBar>
             }
             <FluentCard Class="character-account-state">
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="4">
-                    <FluentLabel Typo="Typography.H4">@Loc["characters.accountDefault.title"]</FluentLabel>
+                    <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["characters.accountDefault.title"]</FluentText>
                     <FluentLabel>
                         @(selectedCharacter is not null
                             ? Loc["characters.accountDefault.selected", selectedCharacter.Name]
@@ -125,7 +126,7 @@
             @if (TotalPages > 1)
             {
                 <nav aria-label="@Loc["characters.pagination"]" style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
-                    <FluentButton Appearance="Appearance.Outline"
+                    <FluentButton Appearance="ButtonAppearance.Outline"
                                   Disabled="@(CurrentPage <= 1)"
                                   OnClick="@(() => HandlePageChange(CurrentPage - 1))"
                                   aria-label="@Loc["common.previous"]">
@@ -137,14 +138,14 @@
                     @for (var pageNumber = 1; pageNumber <= TotalPages; pageNumber++)
                     {
                         var page = pageNumber;
-                        <FluentButton Appearance="@(page == CurrentPage ? Appearance.Accent : Appearance.Outline)"
+                        <FluentButton Appearance="@(page == CurrentPage ? ButtonAppearance.Primary : ButtonAppearance.Outline)"
                                       OnClick="@(() => HandlePageChange(page))"
                                       aria-current="@(page == CurrentPage ? "page" : null)"
                                       aria-label="@Loc["characters.pagination.page", page]">
                             @(page)
                         </FluentButton>
                     }
-                    <FluentButton Appearance="Appearance.Outline"
+                    <FluentButton Appearance="ButtonAppearance.Outline"
                                   Disabled="@(CurrentPage >= TotalPages)"
                                   OnClick="@(() => HandlePageChange(CurrentPage + 1))"
                                   aria-label="@Loc["common.next"]">
@@ -157,10 +158,10 @@
 
     <FluentCard Class="danger-zone characters-danger-zone">
         <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
-            <FluentLabel Typo="Typography.H4">@Loc["characters.deleteAccount.title"]</FluentLabel>
+            <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["characters.deleteAccount.title"]</FluentText>
             <FluentLabel>@Loc["characters.deleteAccount.body"]</FluentLabel>
             <FluentLabel>@Loc["characters.deleteAccount.confirm"]</FluentLabel>
-            <FluentTextField
+            <FluentTextInput
                 @bind-Value="deleteConfirmation"
                 Placeholder="@Loc["characters.deleteAccount.placeholder"]"
                 Disabled="@deleting"
@@ -168,15 +169,15 @@
                 @attributes="DeleteConfirmAttrs" />
             @if (!string.IsNullOrEmpty(deleteError))
             {
-                <FluentMessageBar Intent="MessageIntent.Error">@deleteError</FluentMessageBar>
+                <FluentMessageBar Intent="MessageBarIntent.Error">@deleteError</FluentMessageBar>
             }
             <FluentButton
-                Appearance="Appearance.Outline"
+                Appearance="ButtonAppearance.Outline"
                 Disabled="@(!deleteConfirmationValid || deleting)"
                 OnClick="@HandleDeleteAccount">
                 @if (deleting)
                 {
-                    <FluentProgressRing Style="width:16px;height:16px" />
+                    <FluentSpinner Size="SpinnerSize.Tiny" />
                 }
                 @Loc["characters.deleteAccount.button"]
             </FluentButton>
