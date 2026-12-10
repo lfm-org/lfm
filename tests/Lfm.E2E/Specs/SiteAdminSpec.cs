@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using Lfm.E2E.Fixtures;
 using Lfm.E2E.Helpers;
 using Lfm.E2E.Infrastructure;
+using Lfm.E2E.Pages;
 using Lfm.E2E.Seeds;
 using Microsoft.Playwright;
 using Xunit;
@@ -50,7 +51,7 @@ public class SiteAdminSpec(NavigationFixture fixture, ITestOutputHelper output)
             $"{fixture.Stack.AppBaseUrl}/runs",
             new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        var adminLink = Page.GetByRole(AriaRole.Link, new() { Name = "Admin", Exact = true });
+        var adminLink = Page.FluentLink("Admin", exact: true);
         await Assertions.Expect(adminLink).ToBeVisibleAsync(new() { Timeout = 15000 });
 
         await adminLink.ClickAsync();
@@ -62,7 +63,7 @@ public class SiteAdminSpec(NavigationFixture fixture, ITestOutputHelper output)
             .ToBeVisibleAsync(new() { Timeout = 15000 });
         await Assertions.Expect(Page.Locator(".admin-reference-status"))
             .ToContainTextAsync("No reference refresh has run in this session yet.", new() { Timeout = 10000 });
-        await Assertions.Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Refresh now" }))
+        await Assertions.Expect(Page.FluentButton("Refresh now"))
             .ToBeVisibleAsync(new() { Timeout = 10000 });
     }
 }

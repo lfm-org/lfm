@@ -49,7 +49,7 @@ public class AccessibilitySpec(AccessibilityFixture fixture, ITestOutputHelper o
             new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         // Wait for the sign-in button to confirm the page has rendered
-        await Assertions.Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Sign in with Battle.net" }))
+        await Assertions.Expect(Page.FluentButton("Sign in with Battle.net"))
             .ToBeVisibleAsync(new() { Timeout = 15000 });
 
         await AccessibilityHelper.ScanAndAssert(Page, Output, "/ (landing)");
@@ -221,11 +221,11 @@ public class AccessibilitySpec(AccessibilityFixture fixture, ITestOutputHelper o
         await AccessibilityHelper.ScanAndAssert(page, Output, "/characters (load)");
 
         // Re-scan after dirtying the delete-confirmation field. Typing into the
-        // FluentUI text-field surfaces the disabled→enabled state of the delete
+        // FluentUI text input surfaces the disabled→enabled state of the delete
         // button — a transition that load-time scans miss (`E-HC-A2`).
         await AccessibilityHelper.ScanAfterAsync(page, Output, "/characters (delete field dirty)", async () =>
         {
-            var deleteField = page.Locator("fluent-text-field[placeholder='FORGET ME'] input");
+            var deleteField = page.Locator("fluent-text-input[placeholder='FORGET ME'] input");
             await Assertions.Expect(deleteField).ToBeVisibleAsync(new() { Timeout = 10000 });
             await deleteField.ClickAsync();
             await deleteField.PressSequentiallyAsync("FORG");
@@ -249,9 +249,9 @@ public class AccessibilitySpec(AccessibilityFixture fixture, ITestOutputHelper o
         await page.GotoAsync($"{fixture.Stack.AppBaseUrl}/guild",
             new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        // Wait for the Guild page heading (use typo attribute to disambiguate from nav)
+        // Wait for the Guild page heading (level 1 disambiguates it from the nav link)
         await Assertions.Expect(
-            page.Locator("[typo='h1']").Filter(new() { HasTextString = "Guild" }))
+            page.GetByRole(AriaRole.Heading, new() { Name = "Guild", Exact = true, Level = 1 }))
             .ToBeVisibleAsync(new() { Timeout = 15000 });
 
         await AccessibilityHelper.ScanAndAssert(page, Output, "/guild");
@@ -401,19 +401,20 @@ public class AccessibilitySpec(AccessibilityFixture fixture, ITestOutputHelper o
     [Trait("Category", E2ELanes.Smoke)]
     public async Task RouteNavigation_RestoresFocusToMainContent()
     {
-        var loginPage = new LoginPage(Page!);
+        var page = Page!;
+        var loginPage = new LoginPage(page);
         await loginPage.GotoAsync(fixture.Stack.AppBaseUrl);
         await Assertions.Expect(loginPage.Heading).ToBeVisibleAsync(new() { Timeout = 15000 });
 
-        await Page!.GetByRole(AriaRole.Link, new() { Name = "Privacy Notice" }).ClickAsync();
+        await page.FluentLink("Privacy Notice").ClickAsync();
 
-        await Assertions.Expect(Page).ToHaveURLAsync(
+        await Assertions.Expect(page).ToHaveURLAsync(
             new System.Text.RegularExpressions.Regex(@"/privacy$"),
             new() { Timeout = 10000 });
         await Assertions.Expect(
-            Page.GetByRole(AriaRole.Heading, new() { Name = "Privacy Policy" }))
+            page.GetByRole(AriaRole.Heading, new() { Name = "Privacy Policy" }))
             .ToBeVisibleAsync(new() { Timeout = 15000 });
-        await Assertions.Expect(Page.Locator("#main-content"))
+        await Assertions.Expect(page.Locator("#main-content"))
             .ToBeFocusedAsync(new() { Timeout = 10000 });
     }
 
@@ -605,8 +606,8 @@ public class AccessibilitySpec(AccessibilityFixture fixture, ITestOutputHelper o
         // Find the delete confirmation text field, type partial text and press Enter.
         // The button is disabled when confirmation != "FORGET ME", so pressing Enter
         // in the field should not navigate away.
-        // Target the inner input of the FluentTextField component
-        var deleteField = page.Locator("fluent-text-field[placeholder='FORGET ME'] input");
+        // Target the inner input of the FluentTextInput component
+        var deleteField = page.Locator("fluent-text-input[placeholder='FORGET ME'] input");
         await Assertions.Expect(deleteField).ToBeVisibleAsync(new() { Timeout = 10000 });
 
         await deleteField.ClickAsync();
