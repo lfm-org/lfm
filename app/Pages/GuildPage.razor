@@ -13,21 +13,21 @@
 <PageTitle>@Loc["guild.title"]</PageTitle>
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
-    <FluentLabel Typo="Typography.H1">@Loc["guild.title"]</FluentLabel>
+    <FluentText As="TextTag.H1" Size="TextSize.Size800" Weight="TextWeight.Semibold" Block="true">@Loc["guild.title"]</FluentText>
 
     @if (ShowSetupExplanation)
     {
-        <FluentMessageBar Intent="MessageIntent.Info">@Loc["guild.setupRequiredExplanation"]</FluentMessageBar>
+        <FluentMessageBar Intent="MessageBarIntent.Info">@Loc["guild.setupRequiredExplanation"]</FluentMessageBar>
     }
 
     @switch (state)
     {
         case LoadingState<GuildDto>.Idle:
         case LoadingState<GuildDto>.Loading:
-            <FluentProgressRing />
+            <FluentSpinner />
             break;
         case LoadingState<GuildDto>.Failure f:
-            <FluentMessageBar Intent="MessageIntent.Error">@f.Message</FluentMessageBar>
+            <FluentMessageBar Intent="MessageBarIntent.Error">@f.Message</FluentMessageBar>
             break;
         case LoadingState<GuildDto>.Success s:
             @RenderGuild(s.Value)
@@ -116,7 +116,7 @@
         {
             <FluentCard>
                 <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-                    <FluentLabel Typo="Typography.H4">@Loc["guild.noGuild.title"]</FluentLabel>
+                    <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["guild.noGuild.title"]</FluentText>
                     <FluentLabel>@Loc["guild.noGuild.body"]</FluentLabel>
                 </FluentStack>
             </FluentCard>
@@ -126,8 +126,8 @@
             <FluentStack Class="guild-page-grid" Orientation="Orientation.Vertical" VerticalGap="16">
                 <FluentCard Class="guild-panel guild-summary-panel">
                     <FluentStack Orientation="Orientation.Vertical" VerticalGap="8">
-                        <FluentLabel Typo="Typography.H4">@Loc["guild.summary.title"]</FluentLabel>
-                        <FluentLabel Typo="Typography.H5">@dto.Guild.Name</FluentLabel>
+                        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@Loc["guild.summary.title"]</FluentText>
+                        <FluentText As="TextTag.H5" Size="TextSize.Size400" Weight="TextWeight.Semibold" Block="true">@dto.Guild.Name</FluentText>
                         @if (!string.IsNullOrEmpty(dto.Guild.Slogan))
                         {
                             <FluentLabel>@dto.Guild.Slogan</FluentLabel>
@@ -161,7 +161,7 @@
 
                 <FluentCard Class="guild-panel guild-settings-panel">
                     <FluentStack Orientation="Orientation.Vertical" VerticalGap="12">
-                        <FluentLabel Typo="Typography.H4">@(dto.Editor.CanEdit ? Loc["guild.settings.title"] : Loc["guild.access.title"])</FluentLabel>
+                        <FluentText As="TextTag.H4" Size="TextSize.Size500" Weight="TextWeight.Semibold" Block="true">@(dto.Editor.CanEdit ? Loc["guild.settings.title"] : Loc["guild.access.title"])</FluentText>
                         <FluentLabel>@Loc["guild.timezone"] @dto.Setup.Timezone</FluentLabel>
                         <FluentLabel>@Loc["guild.locale"] @dto.Setup.Locale</FluentLabel>
 
@@ -169,11 +169,11 @@
                         {
                             @if (dto.Setup.RequiresSetup)
                             {
-                                <FluentMessageBar Intent="MessageIntent.Warning">@Loc["guild.setupRequired"]</FluentMessageBar>
+                                <FluentMessageBar Intent="MessageBarIntent.Warning">@Loc["guild.setupRequired"]</FluentMessageBar>
                             }
                             @if (!dto.Setup.RankDataFresh)
                             {
-                                <FluentMessageBar Intent="MessageIntent.Error">@Loc["guild.rankSyncStale"]</FluentMessageBar>
+                                <FluentMessageBar Intent="MessageBarIntent.Error">@Loc["guild.rankSyncStale"]</FluentMessageBar>
                             }
 
                             <GuildSettingsEditor
