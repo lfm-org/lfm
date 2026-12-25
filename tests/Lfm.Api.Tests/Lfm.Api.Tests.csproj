@@ -8,9 +8,9 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
     <!-- 10.0.7 ships the fix for the 10.0.6 MAC-validation regression
          (https://github.com/dotnet/aspnetcore/issues/66335 closed 2026-04-23)
          and closes GHSA-9mv3-2cwr-p262 + GHSA-37gx-xxp4-5rgx. Must stay in
@@ -21,7 +21,7 @@
          (GHSA-w3x6-4m5h-cxqf), a DoS advisory in EncryptedXml affecting
          System.Security.Cryptography.Xml <= 10.0.5, and any newer advisories
          closed between 10.0.6 and 10.0.7. -->
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="coverlet.collector" Version="10.1.1" />
     <!-- OpenAPI 3.1 contract lives at api/openapi.yaml; OpenApiContractTests
