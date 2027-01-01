@@ -87,12 +87,12 @@
       },
       "Microsoft.FluentUI.AspNetCore.Components": {
         "type": "Direct",
-        "requested": "[5.1.0, )",
-        "resolved": "5.1.0",
-        "contentHash": "9d68Jk4PI4hf9+uhF/3IdeKNkLm9fJ+n4BsG4IuZ1p6cC5ZrSV69e19GbXtpBAOfxT36DV8/U/HWxDUj7rgcaQ==",
+        "requested": "[5.2.0, )",
+        "resolved": "5.2.0",
+        "contentHash": "MzSeclPpix4HgD7WlngthBkDjpW3JW7CV0RmQbOSyelfd6JpuU5ZUVy/09U3OXIDftD3CYlnJadKaqZZC/djhQ==",
         "dependencies": {
-          "Microsoft.AspNetCore.Components.Web": "10.0.15",
-          "Microsoft.Extensions.Http": "10.0.15"
+          "Microsoft.AspNetCore.Components.Web": "10.0.16",
+          "Microsoft.Extensions.Http": "10.0.16"
         }
       },
       "Microsoft.NET.ILLink.Tasks": {
